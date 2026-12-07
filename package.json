@@ -1,0 +1,8 @@
+{
+  "name": "techelite-hp-graduation",
+  "private": true,
+  "description": "ひかり社労士事務所 WordPressテーマ 開発環境（WordPress Playground）",
+  "scripts": {
+    "dev": "npx @wp-playground/cli@latest server --blueprint=blueprint.json --mount=./wp-theme/hikari-sr:/wordpress/wp-content/themes/hikari-sr --port=9400"
+  }
+}
