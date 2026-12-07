@@ -421,6 +421,45 @@ a:hover { color: var(--c-accent); }
 .news-row__title:hover { color: var(--c-accent-dark); text-decoration: underline; }
 
 /* ==========================================================
+   8f. 事務所案内
+   ========================================================== */
+.page-about .section--lg { padding-block: 80px; }
+.page-about .section-head { margin-bottom: 40px; }
+.page-head__lead { margin: 12px 0 0; font-size: var(--fs-l); line-height: 1.8; color: var(--c-text-sub); }
+.greeting--top { align-items: flex-start; }
+.greeting--top .greeting__photo { flex-basis: 400px; height: 480px; }
+.greeting__photo--img { overflow: hidden; }
+.greeting__photo--img img { width: 100%; height: 100%; object-fit: cover; }
+.greeting--top .greeting__copy { gap: 16px; }
+.about__name { margin: 0; font-size: var(--fs-h2); line-height: 1.4; }
+.about__role { margin: 0; font-size: var(--fs-m); line-height: 1.6; color: var(--c-text-sub); }
+.career { margin: 8px 0 0; padding: 8px 24px; width: 100%; background: var(--c-bg-alt); border-radius: 12px; }
+.career__row { display: flex; gap: 20px; padding: 12px 0; font-size: var(--fs-m); line-height: 1.7; }
+.career__row dt { flex: 0 0 90px; font-weight: 700; color: var(--c-text-sub); }
+.career__row dd { flex: 1 1 0; min-width: 0; margin: 0; }
+.staff-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.staff { display: flex; align-items: center; gap: 28px; width: 640px; max-width: 100%; padding: 32px 36px; }
+.staff__avatar { flex: none; display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 50%; background: var(--c-sub-light); color: var(--c-main); font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-h4); }
+.staff__info { min-width: 0; }
+.staff__name { margin: 0; font-size: var(--fs-h3); line-height: 1.5; }
+.staff__license { margin: 8px 0 0; font-size: var(--fs-m); font-weight: 700; color: var(--c-accent-dark); }
+.staff__comment { margin: 8px 0 0; font-size: var(--fs-m); line-height: 1.7; }
+.reason--tint { background: var(--c-bg-alt); border-color: transparent; }
+.office { display: flex; align-items: flex-start; gap: 48px; }
+.office__table { flex: 0 0 612px; margin: 0; padding: 8px 28px; }
+.office__row { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--c-line); font-size: var(--fs-m); line-height: 1.7; }
+.office__row:last-child { border-bottom: 0; }
+.office__row dt { flex: 0 0 110px; font-weight: 700; color: var(--c-text-sub); }
+.office__row dd { flex: 1 1 0; min-width: 0; margin: 0; }
+.office__access { flex: 1 1 0; min-width: 0; }
+.office__map { height: 260px; border-radius: 12px; overflow: hidden; background: var(--c-sub-light); }
+.office__map iframe { width: 100%; height: 100%; border: 0; }
+.office__map--ph { display: flex; align-items: center; justify-content: center; color: var(--c-text-sub); font-size: var(--fs-m); }
+.office__map--ph p { margin: 0; }
+.office__access-title { margin: 16px 0 0; font-size: var(--fs-h4); line-height: 1.5; color: var(--c-main); }
+.office__access-text { margin: 12px 0 0; font-size: var(--fs-m); line-height: 1.7; }
+
+/* ==========================================================
    9-0. TOP のタブレット対応（〜1100px）
    ========================================================== */
 @media (max-width: 1100px) {
@@ -440,6 +479,9 @@ a:hover { color: var(--c-accent); }
   .greeting__photo { flex: none; width: 100%; max-width: 360px; height: 320px; margin-inline: auto; }
   .news-column { flex-direction: column; gap: 48px; }
   .news-block { width: 100%; }
+  .greeting--top .greeting__photo { height: 320px; max-width: 400px; }
+  .office { flex-direction: column; gap: 32px; }
+  .office__table, .office__access { flex: none; width: 100%; }
 }
 
 /* ==========================================================
@@ -550,7 +592,14 @@ a:hover { color: var(--c-accent); }
   .reason { padding: 28px 24px; }
   .worry { padding: 20px; }
   .case, .voice { padding: 24px; }
-  .greeting__photo { height: 240px; }
+  .greeting__photo, .greeting--top .greeting__photo { height: 240px; }
+  .about__name { font-size: 24px; }
+  .career { padding: 4px 20px; }
+  .career__row, .office__row { flex-direction: column; gap: 4px; }
+  .career__row dt, .office__row dt { flex: none; font-size: var(--fs-s); }
+  .staff { padding: 24px 20px; gap: 16px; }
+  .staff__avatar { width: 72px; height: 72px; }
+  .office__map { height: 200px; }
   .news-row { flex-wrap: wrap; gap: 4px 12px; padding-block: 14px; }
   .news-row__title { flex-basis: 100%; }
   .cta-band__tel { align-items: center; text-align: center; }
