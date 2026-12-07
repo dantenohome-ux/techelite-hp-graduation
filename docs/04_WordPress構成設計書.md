@@ -79,7 +79,10 @@ register_taxonomy('news_cat', 'news', [
 | タグ | 使用しない（管理画面から非表示） |
 | 執筆者表示 | 姓＋資格（ユーザー表示名を「〇〇（社会保険労務士）」の形式で設定。顔写真・フルネームは出さない） |
 | アイキャッチ | 任意。未設定時は共通の代替画像 |
-| 初期データ | 書きためた3本を登録 |
+| 初期データ | 書きためた3本を登録（開発環境では `blueprint.json` が、カテゴリ4つ・執筆者「佐藤（社会保険労務士）」・仮の記事6本を作成する。本番の初期データは別途登録） |
+| 関連コラム | 詳細の末尾に、同じカテゴリの3件を表示。足りない場合は新着で補う |
+| 関連サービスの案内 | 詳細の末尾に、カテゴリに応じたサービス（助成金／就業規則／顧問契約）への案内とお問い合わせボタンを表示 |
+| 一覧の絞り込み | カテゴリのチップ（すべて／助成金／就業規則／労働時間・残業代／その他の労務） |
 | 一覧の表示件数 | 10件／ページ |
 
 ## 6. ACF 設計
@@ -220,8 +223,8 @@ register_taxonomy('news_cat', 'news', [
 | `category.php` | コラムのカテゴリ別 |
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
-| `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
-| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（メニュー整理） |
+| `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
 
 ## 8. ナビゲーション
 
