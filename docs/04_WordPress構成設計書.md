@@ -166,6 +166,7 @@ register_taxonomy('news_cat', 'news', [
 | 従業員規模 | `voice_size` | テキスト | ○ |
 | ご相談内容 | `voice_topic` | テキスト | ○ |
 | 本文 | `voice_body` | テキストエリア | ○ |
+| 補足（ひとこと） | `voice_note` | テキスト | － |
 
 **よくあるご質問（slug `faq`）**：リピーター `faqs`
 
@@ -174,7 +175,9 @@ register_taxonomy('news_cat', 'news', [
 | 質問 | `faq_q` | テキスト | ○ |
 | 回答 | `faq_a` | WYSIWYG（基本ツールバー） | ○ |
 
-**サービス紹介（slug `service`）**：各サービスの説明文は固定ページ本文（ブロックエディタ）。数字はOptionsから出力。
+**サービス紹介（slug `service`）**：各サービスの説明文（こんな方に／対応内容／ご利用の流れ）はテンプレート（`page-service.php`）に記述する固定文。数字（料金・実績）はOptionsから出力。
+
+> 固定文にした理由：Figmaのレイアウトが定型で、更新頻度が低いため。文面の変更は制作側で行う。事務所案内の冒頭文・事務所の3つの特長も同様にテンプレートの固定文とする。
 
 **トップページ（フロントページ）**
 
@@ -217,8 +220,8 @@ register_taxonomy('news_cat', 'news', [
 | `category.php` | コラムのカテゴリ別 |
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
-| `parts/` | `breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `stat-block` ／ `price-table` |
-| `inc/` | `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price` 等）／ `admin.php`（メニュー整理） |
+| `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（メニュー整理） |
 
 ## 8. ナビゲーション
 
