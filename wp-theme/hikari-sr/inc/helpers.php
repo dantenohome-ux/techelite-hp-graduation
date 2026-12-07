@@ -194,3 +194,23 @@ function hk_show_cta_band() {
     }
     return true;
 }
+
+/**
+ * コラム記事末尾の「関連サービスへの案内」。カテゴリのスラッグから出し分ける。
+ * 戻り値：[見出し, 説明, ボタン名, サービス紹介ページのアンカー]
+ */
+function hk_column_service($slug) {
+    $map = [
+        'subsidy' => ['助成金の申請をご検討の方へ', '使える助成金の確認から、申請、受給まで対応します。', '助成金の申請を見る', 'subsidy'],
+        'rules'   => ['就業規則の作成をご検討の方へ', '会社の実情に合わせて、就業規則を作成・見直しします。', '就業規則の作成を見る', 'rules'],
+    ];
+    return $map[$slug] ?? ['労務のご相談をご検討の方へ', '日々の労務のご相談から、法改正への対応まで、継続してサポートします。', '顧問契約を見る', 'advisor'];
+}
+
+/**
+ * コラムの一覧ページ（投稿ページ）のURL。
+ */
+function hk_column_url() {
+    $id = (int) get_option('page_for_posts');
+    return $id ? get_permalink($id) : home_url('/column/');
+}
