@@ -120,11 +120,6 @@ a:hover { color: var(--c-accent); }
 .section { padding-block: 64px; }
 .section--alt { background: var(--c-bg-alt); }
 
-.section__title {
-  font-size: var(--fs-h2);
-  text-align: center;
-  margin-bottom: 40px;
-}
 
 /* ==========================================================
    4. ボタン（アクセント色はお問い合わせ・価格のみ）
@@ -617,7 +612,6 @@ a:hover { color: var(--c-accent); }
 
   body { padding-bottom: 72px; } /* 固定ボタン分 */
   .section { padding-block: 48px; }
-  .section__title { font-size: 22px; margin-bottom: 28px; }
 
   .site-logo { font-size: 15px; }
 

@@ -5,7 +5,8 @@
   "constants": { "WP_DEBUG": true, "WP_DEBUG_DISPLAY": true },
   "steps": [
     { "step": "login", "username": "admin", "password": "password" },
-    { "step": "setSiteOptions", "options": { "blogname": "ひかり社会保険労務士事務所", "WPLANG": "ja", "permalink_structure": "/column/%postname%/" } },
+    { "step": "setSiteLanguage", "language": "ja" },
+    { "step": "setSiteOptions", "options": { "blogname": "ひかり社会保険労務士事務所", "permalink_structure": "/column/%postname%/" } },
     { "step": "activateTheme", "themeFolderName": "hikari-sr" },
     {
       "step": "runPHP",

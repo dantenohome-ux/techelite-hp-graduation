@@ -16,7 +16,7 @@ $tel = hk_opt('office_tel');
       <address class="site-footer__address">
         〒<?php echo esc_html(hk_opt('office_zip')); ?><br>
         <?php echo esc_html(hk_opt('office_address')); ?><br>
-        TEL <a href="<?php echo esc_attr(hk_tel_href($tel)); ?>"><?php echo esc_html($tel); ?></a>
+        TEL <a href="<?php echo esc_url(hk_tel_href($tel)); ?>"><?php echo esc_html($tel); ?></a>
         <?php if (hk_opt('office_fax')) : ?> ／ FAX <?php echo esc_html(hk_opt('office_fax')); ?><?php endif; ?><br>
         <?php echo nl2br(esc_html(hk_opt('office_hours'))); ?>
       </address>
@@ -46,7 +46,7 @@ $tel = hk_opt('office_tel');
 <?php /* SP：画面下の固定ボタン（設計書 §8） */ ?>
 <div class="fixed-cta" role="region" aria-label="お問い合わせ">
   <a class="btn btn--accent" href="<?php echo esc_url(hk_contact_url()); ?>">お問い合わせ</a>
-  <a class="btn btn--outline" href="<?php echo esc_attr(hk_tel_href($tel)); ?>">電話する</a>
+  <a class="btn btn--outline" href="<?php echo esc_url(hk_tel_href($tel)); ?>">電話する</a>
 </div>
 
 <?php wp_footer(); ?>

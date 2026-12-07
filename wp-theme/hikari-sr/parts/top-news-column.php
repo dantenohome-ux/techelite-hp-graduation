@@ -38,7 +38,7 @@ $blocks = [
         <ul class="news-list">
           <?php foreach ($block['rows'] as $row) : ?>
             <li class="news-row">
-              <time class="news-row__date"><?php echo esc_html($row[0]); ?></time>
+              <time class="news-row__date" datetime="<?php echo esc_attr(str_replace('.', '-', $row[0])); ?>"><?php echo esc_html($row[0]); ?></time>
               <span class="news-row__tag"><?php echo esc_html($row[1]); ?></span>
               <a class="news-row__title" href="<?php echo esc_url($block['more']); ?>"><?php echo esc_html($row[2]); ?></a>
             </li>
