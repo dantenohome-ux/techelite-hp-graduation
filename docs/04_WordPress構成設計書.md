@@ -215,7 +215,8 @@ register_taxonomy('news_cat', 'news', [
 | `single-news.php` | お知らせ詳細 |
 | `category.php` | コラムのカテゴリ別 |
 | `404.php` | 見つからないページ |
-| `parts/` | `header` ／ `footer` ／ `breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `stat-block` ／ `price-table` |
+| `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
+| `parts/` | `breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `stat-block` ／ `price-table` |
 | `inc/` | `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price` 等）／ `admin.php`（メニュー整理） |
 
 ## 8. ナビゲーション

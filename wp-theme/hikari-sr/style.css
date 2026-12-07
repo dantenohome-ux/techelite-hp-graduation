@@ -1,0 +1,339 @@
+/*
+Theme Name: ひかり社労士事務所
+Theme URI: https://hikari-sr.jp/
+Author: 制作側
+Description: ひかり社会保険労務士事務所 ホームページ用オリジナルテーマ（卒業制作）
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 8.0
+Text Domain: hikari-sr
+*/
+
+/* ==========================================================
+   1. デザイントークン（design/README.md の配色・書体）
+   ========================================================== */
+:root {
+  --c-main: #1b3a6b;
+  --c-main-dark: #12294d;
+  --c-sub: #4a78b5;
+  --c-sub-light: #e8eef7;
+  --c-accent: #0e7c86;
+  --c-accent-dark: #0a636b;
+  --c-bg: #ffffff;
+  --c-bg-alt: #f6f8fb;
+  --c-line: #d7dee9;
+  --c-text: #1f2937;
+  --c-text-sub: #5b6575;
+
+  --f-heading: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+
+  --w-container: 1120px;
+  --header-h: 72px;
+  --radius: 8px;
+}
+
+/* ==========================================================
+   2. ベース
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--f-heading);
+  color: var(--c-main);
+  line-height: 1.5;
+  margin: 0 0 0.6em;
+}
+
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; }
+a { color: var(--c-main); }
+a:hover { color: var(--c-accent); }
+
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.screen-reader-text {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 200;
+  padding: 8px 16px;
+  background: var(--c-main);
+  color: #fff;
+}
+.skip-link:focus { top: 8px; }
+
+/* ==========================================================
+   3. レイアウト共通
+   ========================================================== */
+.container {
+  width: 100%;
+  max-width: var(--w-container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.section { padding-block: 64px; }
+.section--alt { background: var(--c-bg-alt); }
+
+.section__title {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* ==========================================================
+   4. ボタン（アクセント色はお問い合わせ・価格のみ）
+   ========================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn--accent { background: var(--c-accent); color: #fff; }
+.btn--accent:hover { background: var(--c-accent-dark); color: #fff; }
+.btn--outline { background: #fff; color: var(--c-main); border-color: var(--c-main); }
+.btn--outline:hover { background: var(--c-sub-light); color: var(--c-main); }
+
+/* ==========================================================
+   5. ヘッダー
+   ========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--header-h);
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-main);
+  font-family: var(--f-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.global-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.global-nav__list a {
+  display: block;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-text);
+  text-decoration: none;
+  border-radius: 4px;
+}
+.global-nav__list a:hover { color: var(--c-accent); }
+
+.global-nav__list .is-cta a {
+  margin-left: 8px;
+  padding: 10px 20px;
+  background: var(--c-accent);
+  color: #fff;
+  font-weight: 700;
+}
+.global-nav__list .is-cta a:hover { background: var(--c-accent-dark); color: #fff; }
+
+.global-nav__list .current-menu-item > a,
+.global-nav__list .current_page_item > a { color: var(--c-main); box-shadow: inset 0 -3px 0 var(--c-sub); }
+
+.nav-toggle { display: none; }
+
+/* ==========================================================
+   6. フッター
+   ========================================================== */
+.site-footer {
+  background: var(--c-main-dark);
+  color: #fff;
+  padding-top: 48px;
+}
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: var(--c-sub-light); }
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.site-footer__name {
+  font-family: var(--f-heading);
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+.site-footer__address { font-style: normal; font-size: 14px; line-height: 1.9; }
+.site-footer__reg { font-size: 13px; margin-top: 12px; opacity: 0.85; }
+
+.footer-nav__list {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.site-footer__copy {
+  margin: 40px 0 0;
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================
+   7. SP 固定ボタン（PCでは非表示）
+   ========================================================== */
+.fixed-cta { display: none; }
+
+/* ==========================================================
+   8. 汎用エントリー（index.php 用）
+   ========================================================== */
+.entry { margin-bottom: 48px; }
+.entry__title a { text-decoration: none; }
+
+/* ==========================================================
+   9. レスポンシブ（SP：〜768px）
+   ========================================================== */
+@media (max-width: 768px) {
+  :root { --header-h: 60px; }
+
+  body { padding-bottom: 72px; } /* 固定ボタン分 */
+  .section { padding-block: 48px; }
+  .section__title { font-size: 22px; margin-bottom: 28px; }
+
+  .site-logo { font-size: 15px; }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    cursor: pointer;
+  }
+  .nav-toggle__bar,
+  .nav-toggle__bar::before,
+  .nav-toggle__bar::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--c-main);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .nav-toggle__bar { position: relative; }
+  .nav-toggle__bar::before,
+  .nav-toggle__bar::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle__bar::before { top: -7px; }
+  .nav-toggle__bar::after { top: 7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar::before { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar::after { transform: translateY(-7px) rotate(-45deg); }
+
+  .global-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--c-line);
+    box-shadow: 0 8px 16px rgba(18, 41, 77, 0.1);
+  }
+  .global-nav.is-open { display: block; }
+
+  .global-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 20px;
+  }
+  .global-nav__list a { padding: 14px 4px; font-size: 16px; border-bottom: 1px solid var(--c-line); }
+  .global-nav__list .is-cta a { margin: 16px 0 0; text-align: center; border-radius: var(--radius); border-bottom: 0; }
+
+  .footer-nav__list { grid-template-columns: 1fr 1fr; }
+
+  .fixed-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--c-line);
+  }
+  .fixed-cta .btn { min-height: 48px; }
+}

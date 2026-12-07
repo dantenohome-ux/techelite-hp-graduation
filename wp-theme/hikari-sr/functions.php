@@ -1,0 +1,55 @@
+<?php
+/**
+ * ひかり社会保険労務士事務所 テーマ functions
+ */
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+define('HK_VERSION', '0.1.0');
+define('HK_TOP_NEWS_COUNT', 3); // TOPに出すお知らせ件数（設計書 §4）
+
+require_once get_template_directory() . '/inc/defaults.php';
+require_once get_template_directory() . '/inc/helpers.php';
+
+/**
+ * テーマの基本設定
+ */
+function hk_setup() {
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    add_theme_support('html5', ['search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
+
+    register_nav_menus([
+        'global' => 'グローバルナビ',
+        'footer' => 'フッターナビ',
+    ]);
+}
+add_action('after_setup_theme', 'hk_setup');
+
+/**
+ * CSS・JS の読み込み（wp_enqueue）
+ */
+function hk_enqueue_assets() {
+    wp_enqueue_style(
+        'hk-fonts',
+        'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap',
+        [],
+        null
+    );
+    wp_enqueue_style('hk-style', get_stylesheet_uri(), ['hk-fonts'], HK_VERSION);
+    wp_enqueue_script('hk-main', get_template_directory_uri() . '/assets/js/main.js', [], HK_VERSION, true);
+}
+add_action('wp_enqueue_scripts', 'hk_enqueue_assets');
+
+/**
+ * Google Fonts への preconnect
+ */
+function hk_resource_hints($urls, $relation_type) {
+    if ($relation_type === 'preconnect') {
+        $urls[] = ['href' => 'https://fonts.googleapis.com'];
+        $urls[] = ['href' => 'https://fonts.gstatic.com', 'crossorigin' => 'anonymous'];
+    }
+    return $urls;
+}
+add_filter('wp_resource_hints', 'hk_resource_hints', 10, 2);

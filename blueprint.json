@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "constants": { "WP_DEBUG": true, "WP_DEBUG_DISPLAY": true },
+  "steps": [
+    { "step": "login", "username": "admin", "password": "password" },
+    { "step": "setSiteOptions", "options": { "blogname": "ひかり社会保険労務士事務所", "WPLANG": "ja", "permalink_structure": "/column/%postname%/" } },
+    { "step": "activateTheme", "themeFolderName": "hikari-sr" }
+  ]
+}
