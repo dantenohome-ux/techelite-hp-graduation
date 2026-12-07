@@ -103,3 +103,60 @@ function hk_menu_cta_class($classes, $item) {
     return $classes;
 }
 add_filter('nav_menu_css_class', 'hk_menu_cta_class', 10, 2);
+
+/**
+ * パンくずの項目を返す。[['label' => 表示名, 'url' => URL（現在地は空）], ...]
+ * トップは含めない（パーツ側で先頭に付ける）。
+ */
+function hk_breadcrumb_items() {
+    $items = [];
+
+    if (is_page()) {
+        $ancestors = array_reverse(get_post_ancestors(get_the_ID()));
+        foreach ($ancestors as $id) {
+            $items[] = ['label' => get_the_title($id), 'url' => get_permalink($id)];
+        }
+        $items[] = ['label' => get_the_title(), 'url' => ''];
+    } elseif (is_home()) {
+        $items[] = ['label' => 'コラム', 'url' => ''];
+    } elseif (is_singular('post')) {
+        $items[] = ['label' => 'コラム', 'url' => get_permalink((int) get_option('page_for_posts')) ?: home_url('/column/')];
+        $items[] = ['label' => get_the_title(), 'url' => ''];
+    } elseif (is_category()) {
+        $items[] = ['label' => 'コラム', 'url' => home_url('/column/')];
+        $items[] = ['label' => single_cat_title('', false), 'url' => ''];
+    } elseif (is_post_type_archive('news')) {
+        $items[] = ['label' => 'お知らせ', 'url' => ''];
+    } elseif (is_singular('news')) {
+        $items[] = ['label' => 'お知らせ', 'url' => home_url('/news/')];
+        $items[] = ['label' => get_the_title(), 'url' => ''];
+    } elseif (is_tax('news_cat')) {
+        $items[] = ['label' => 'お知らせ', 'url' => home_url('/news/')];
+        $items[] = ['label' => single_term_title('', false), 'url' => ''];
+    } elseif (is_404()) {
+        $items[] = ['label' => 'ページが見つかりません', 'url' => ''];
+    } else {
+        $items[] = ['label' => wp_get_document_title(), 'url' => ''];
+    }
+
+    return $items;
+}
+
+/**
+ * ページ末尾の「お問い合わせ帯」を出すか。
+ * プライバシーポリシー・お問い合わせ（入力／確認／完了）では出さない。
+ */
+function hk_show_cta_band() {
+    if (is_page('privacy') || is_404()) {
+        return false;
+    }
+    if (is_page()) {
+        $ancestors = get_post_ancestors(get_the_ID());
+        $root_id   = $ancestors ? end($ancestors) : get_the_ID();
+        $slug      = get_post_field('post_name', $root_id);
+        if ($slug === 'contact') {
+            return false;
+        }
+    }
+    return true;
+}
