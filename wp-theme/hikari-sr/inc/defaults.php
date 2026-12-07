@@ -10,6 +10,9 @@ if (!defined('ABSPATH')) {
 }
 
 function hk_defaults() {
+    $applied = 45;
+    $granted = 42;
+
     return [
         // グループA：事務所情報
         'office_name'    => 'ひかり社会保険労務士事務所',
@@ -27,8 +30,8 @@ function hk_defaults() {
 
         // グループB：実績の数字
         'stat_clients'   => 38,
-        'stat_applied'   => 45,
-        'stat_granted'   => 42,
+        'stat_applied'   => $applied,
+        'stat_granted'   => $granted,
         'stat_period'    => '2023年11月〜2026年10月',
         'stat_years'     => 14,
         'stat_note'      => '助成金の受給をお約束するものではありません。',
@@ -37,6 +40,20 @@ function hk_defaults() {
         // トップページ（フロントページ）
         'hero_title'     => "担当は変わりません。\n最後まで、所長が対応します。",
         'hero_sub'       => "従業員10〜50名の中小企業の人事・労務を、横浜からオンラインで全国まで。\n助成金の申請実績をもとに、貴社に合った進め方をご提案します。",
+
+        // トップ：選ばれる3つの理由（ACF リピーター reasons）
+        'reasons' => [
+            ['reason_title' => '助成金の実績', 'reason_body' => sprintf('直近3年で、申請%d件のうち%d件が支給決定。使える助成金の確認から申請、受給まで一貫して対応します。', $applied, $granted)],
+            ['reason_title' => '担当が変わらない', 'reason_body' => 'ご相談から手続きまで、所長が最後まで対応します。そのたびに事情を説明し直す必要はありません。'],
+            ['reason_title' => 'スポットのご相談もOK', 'reason_body' => '顧問契約でなくても、ご相談いただけます。オンラインなら、全国どちらからでもご利用いただけます。'],
+        ],
+
+        // トップ：お悩みリスト（ACF リピーター worries）
+        'worries' => [
+            ['worry_text' => '使える助成金があるか、知りたい'],
+            ['worry_text' => '従業員が増えて、就業規則が会社の実情に合わなくなった'],
+            ['worry_text' => '労働時間や残業代の扱いに不安がある'],
+        ],
 
         // グループC：料金の目安（税別）
         'price_advisor'       => 30000,

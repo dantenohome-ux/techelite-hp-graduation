@@ -49,6 +49,29 @@ function hk_price($key, $with_tax_note = true) {
 }
 
 /**
+ * 繰り返しフィールド（ACF PRO のリピーター）の行を取得。未導入・未入力なら $default。
+ */
+function hk_rows($name, $post_id, $default) {
+    $rows = function_exists('get_field') ? get_field($name, $post_id) : null;
+    return (is_array($rows) && $rows) ? $rows : $default;
+}
+
+/**
+ * 料金を「3万円」「15万円」の短い表記に整形（カード見出し用）。万円で割り切れない場合は「円」。
+ */
+function hk_price_man($key) {
+    $n = hk_opt($key);
+    if (!is_numeric($n)) {
+        return '';
+    }
+    $n = (int) $n;
+    if ($n >= 10000 && $n % 10000 === 0) {
+        return number_format_i18n($n / 10000) . '万円';
+    }
+    return number_format_i18n($n) . '円';
+}
+
+/**
  * 電話番号を tel: リンク用に整形（ハイフン・空白を除去）。
  */
 function hk_tel_href($tel) {

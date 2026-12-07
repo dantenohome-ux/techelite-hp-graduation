@@ -10,5 +10,8 @@ get_header();
 ?>
 <?php hk_part('top-hero'); ?>
 <?php hk_part('stat-block'); ?>
+<?php hk_part('top-reasons'); ?>
+<?php hk_part('top-worries'); ?>
+<?php hk_part('top-services'); ?>
 <?php
 get_footer();
