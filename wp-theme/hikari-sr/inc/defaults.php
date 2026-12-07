@@ -12,6 +12,8 @@ if (!defined('ABSPATH')) {
 function hk_defaults() {
     $applied = 45;
     $granted = 42;
+    $years   = 14;
+    $open    = 9;
 
     return [
         // グループA：事務所情報
@@ -33,9 +35,9 @@ function hk_defaults() {
         'stat_applied'   => $applied,
         'stat_granted'   => $granted,
         'stat_period'    => '2023年11月〜2026年10月',
-        'stat_years'     => 14,
+        'stat_years'     => $years,
         'stat_note'      => '助成金の受給をお約束するものではありません。',
-        'stat_open_years' => 9, // 開業◯年目（TOPの実績表記）
+        'stat_open_years' => $open, // 開業◯年目（TOPの実績表記）
 
         // トップページ（フロントページ）
         'hero_title'     => "担当は変わりません。\n最後まで、所長が対応します。",
@@ -54,6 +56,25 @@ function hk_defaults() {
             ['worry_text' => '従業員が増えて、就業規則が会社の実情に合わなくなった'],
             ['worry_text' => '労働時間や残業代の扱いに不安がある'],
         ],
+
+        // グループD：助成金の事例（ACF リピーター cases、最大3行。会社名は載せない）
+        'cases' => [
+            ['case_industry' => '製造業', 'case_size' => '従業員28名', 'case_type' => '正社員化の助成金', 'case_issue' => '有期契約の社員を、正社員にしたい', 'case_result' => '雇用形態の見直しを整理し、要件を確認のうえ申請。支給が決定しました。'],
+            ['case_industry' => '運送業', 'case_size' => '従業員35名', 'case_type' => '働き方改善の助成金', 'case_issue' => '労働時間の改善に取り組みたい', 'case_result' => '現状の勤務体制を確認し、取り組みに合う助成金を提案。申請を経て支給が決定しました。'],
+            ['case_industry' => '介護事業', 'case_size' => '従業員18名', 'case_type' => '人材確保・定着の助成金', 'case_issue' => '人材の定着に使える制度を知りたい', 'case_result' => '複数の制度から、会社の状況に合うものを選定。申請から受給まで対応しました。'],
+        ],
+
+        // お客様の声（固定ページ voice の ACF リピーター voices、最大3行。TOPには先頭2件）
+        'voices' => [
+            ['voice_industry' => '運送業', 'voice_size' => '従業員35名', 'voice_topic' => '助成金の申請', 'voice_body' => '助成金の申請を任せられて、本業に集中できました。担当の方が変わらないので、毎回の説明も不要で助かっています。'],
+            ['voice_industry' => '製造業', 'voice_size' => '従業員28名', 'voice_topic' => '就業規則の見直し', 'voice_body' => '就業規則を見直したことで、社内のルールがはっきりしました。質問にもすぐ答えてもらえます。'],
+            ['voice_industry' => '介護事業', 'voice_size' => '従業員18名', 'voice_topic' => '労働時間の管理', 'voice_body' => '労働時間の管理で悩んでいたとき、状況に合わせて具体的に教えてもらえました。相談しやすい雰囲気です。'],
+        ],
+
+        // 事務所案内（所長ひとこと・氏名）／トップのごあいさつ
+        'boss_message'   => '担当が変わらず、最後まで私が対応します。',
+        'boss_name'      => '所長　社会保険労務士　丸山 浩之',
+        'top_greeting'   => sprintf('社会保険労務士として%d年、開業して%d年目になります。得意とするのは助成金と就業規則です。総務のご担当者さまが、経理や庶務と兼務しながら労務を抱え込んでいる会社は少なくありません。そんなとき、気軽に相談できる相手でありたいと考えています。', $years, $open),
 
         // グループC：料金の目安（税別）
         'price_advisor'       => 30000,
