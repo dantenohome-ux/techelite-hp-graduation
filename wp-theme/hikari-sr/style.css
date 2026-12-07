@@ -498,6 +498,33 @@ a:hover { color: var(--c-accent); }
 .price-note { margin: 24px 0 0; text-align: center; font-size: var(--fs-m); color: var(--c-text-sub); }
 
 /* ==========================================================
+   8h. お客様の声／よくあるご質問
+   ========================================================== */
+.notice { margin: 0 0 28px; padding: 14px 20px; border-radius: 8px; background: #E3F1F2; color: var(--c-text); font-size: var(--fs-m); line-height: 1.7; }
+.voice-list { display: flex; flex-direction: column; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.voice-item { padding: 40px 44px; }
+.voice-item__meta { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0; }
+.tag-outline { padding: 3px 12px; border: 1px solid var(--c-accent-dark); border-radius: 999px; color: var(--c-accent-dark); font-size: var(--fs-s); font-weight: 500; line-height: 1.6; }
+.voice-item__body { margin: 18px 0 0; font-family: var(--f-heading); font-size: var(--fs-h4); font-weight: 700; line-height: 1.8; color: var(--c-main); }
+.voice-item__note { margin: 16px 0 0; font-size: var(--fs-m); line-height: 1.7; color: var(--c-text-sub); }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq { background: #fff; border: 1px solid var(--c-line); border-radius: 12px; }
+.faq[open] { border-color: var(--c-accent-dark); }
+.faq__q { display: flex; align-items: center; gap: 16px; padding: 24px 32px; cursor: pointer; list-style: none; }
+.faq[open] .faq__q { padding-bottom: 12px; }
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after { content: "＋"; flex: none; margin-left: auto; color: var(--c-accent-dark); font-size: var(--fs-h3); line-height: 1; }
+.faq[open] .faq__q::after { content: "−"; }
+.faq__q:focus-visible { outline: 3px solid var(--c-sub); outline-offset: -3px; border-radius: 12px; }
+.faq__q-text { font-family: var(--f-heading); font-size: var(--fs-h4); font-weight: 700; line-height: 1.5; color: var(--c-main); }
+.faq__mark { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-main); color: #fff; font-family: var(--f-heading); font-size: var(--fs-m); font-weight: 700; }
+.faq__mark--a { background: var(--c-sub-light); color: var(--c-accent-dark); }
+.faq__a { display: flex; align-items: flex-start; gap: 16px; padding: 0 32px 26px; }
+.faq__a-text { flex: 1 1 0; min-width: 0; font-size: var(--fs-m); line-height: 1.8; }
+.faq__a-text > * { margin: 0; }
+.faq__a-text > * + * { margin-top: 0.8em; }
+
+/* ==========================================================
    9-0. TOP のタブレット対応（〜1100px）
    ========================================================== */
 @media (max-width: 1100px) {
@@ -646,6 +673,13 @@ a:hover { color: var(--c-accent); }
   .page-menu__chip { padding: 6px 14px; }
   .svc__title { font-size: 24px; }
   .flow { grid-template-columns: 1fr; }
+  .voice-item { padding: 24px 20px; }
+  .voice-item__body { font-size: var(--fs-l); }
+  .faq__q { padding: 18px 20px; gap: 12px; }
+  .faq[open] .faq__q { padding-bottom: 10px; }
+  .faq__q::after { font-size: var(--fs-h4); }
+  .faq__a { padding: 0 20px 22px; gap: 12px; }
+  .faq__mark { width: 28px; height: 28px; }
   .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td { display: block; }
   .price-table th:nth-child(1), .price-table th:nth-child(2) { width: auto; }
   .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
