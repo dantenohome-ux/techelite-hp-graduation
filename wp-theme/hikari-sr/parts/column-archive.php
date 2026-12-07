@@ -29,6 +29,7 @@ $pagination = paginate_links([
 
 <section class="section column-archive" aria-label="コラム一覧">
   <div class="container">
+    <h2 class="screen-reader-text">コラム記事一覧</h2>
     <nav class="chips" aria-label="カテゴリで絞り込む">
       <a class="chip<?php echo $is_cat ? '' : ' is-current'; ?>" href="<?php echo esc_url(hk_column_url()); ?>"<?php echo $is_cat ? '' : ' aria-current="page"'; ?>>すべて</a>
       <?php foreach ($categories as $category) : ?>

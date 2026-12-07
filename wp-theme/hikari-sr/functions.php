@@ -55,3 +55,15 @@ function hk_resource_hints($urls, $relation_type) {
     return $urls;
 }
 add_filter('wp_resource_hints', 'hk_resource_hints', 10, 2);
+
+/**
+ * 日付別・投稿者別のアーカイブは使わない（導線がなく、専用テンプレートも持たないため）。
+ * アクセスされたらコラム一覧へ移動する。
+ */
+function hk_redirect_unused_archives() {
+    if (is_date() || is_author()) {
+        wp_safe_redirect(hk_column_url(), 301);
+        exit;
+    }
+}
+add_action('template_redirect', 'hk_redirect_unused_archives');
