@@ -72,6 +72,17 @@ function hk_price_man($key) {
 }
 
 /**
+ * 3サービスの料金表記（TOPのカード・サービス紹介・料金表で共通）。数字は Options 由来。
+ */
+function hk_service_prices() {
+    return [
+        'advisor' => '月' . hk_price_man('price_advisor') . '〜',
+        'subsidy' => '着手金' . hk_price_man('price_subsidy_fee') . '＋成功報酬' . hk_price('price_subsidy_rate'),
+        'rules'   => hk_price_man('price_rules') . '〜',
+    ];
+}
+
+/**
  * 電話番号を tel: リンク用に整形（ハイフン・空白を除去）。
  */
 function hk_tel_href($tel) {

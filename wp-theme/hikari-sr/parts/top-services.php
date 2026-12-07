@@ -7,22 +7,23 @@ if (!defined('ABSPATH')) {
     exit;
 }
 $advisor_note = hk_opt('price_advisor_note');
+$prices       = hk_service_prices();
 $services = [
     [
         'title'  => '顧問契約（労務顧問）',
-        'price'  => '月' . hk_price_man('price_advisor') . '〜',
+        'price'  => $prices['advisor'],
         'text'   => '日々の労務の相談から法改正への対応まで。' . ($advisor_note ? $advisor_note . '。' : '') . 'スポットのご相談も承ります。',
         'anchor' => 'advisor',
     ],
     [
         'title'  => '助成金の申請',
-        'price'  => '着手金' . hk_price_man('price_subsidy_fee') . '＋成功報酬' . hk_price('price_subsidy_rate'),
+        'price'  => $prices['subsidy'],
         'text'   => '使える助成金の確認から申請、受給まで。成功報酬は、実際に受け取った額に対する割合です。',
         'anchor' => 'subsidy',
     ],
     [
         'title'  => '就業規則の作成',
-        'price'  => hk_price_man('price_rules') . '〜',
+        'price'  => $prices['rules'],
         'text'   => '会社の実情に合わせた作成・見直し。従業員が増えたタイミングでの整備をお手伝いします。',
         'anchor' => 'rules',
     ],

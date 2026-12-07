@@ -6,11 +6,17 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+$args  = wp_parse_args($args ?? [], [
+    'eyebrow' => 'CASE',
+    'title'   => '助成金のご相談事例',
+    'lead'    => '会社名は掲載していません。',
+    'id'      => 'cases-title',
+]);
 $cases = array_slice((array) hk_opt('cases'), 0, 3);
 ?>
-<section class="section section--lg" aria-labelledby="cases-title">
+<section class="section section--lg" aria-labelledby="<?php echo esc_attr($args['id']); ?>">
   <div class="container">
-    <?php hk_part('section-head', ['eyebrow' => 'CASE', 'title' => '助成金のご相談事例', 'lead' => '会社名は掲載していません。', 'id' => 'cases-title']); ?>
+    <?php hk_part('section-head', $args); ?>
     <ul class="grid-3 cases">
       <?php foreach ($cases as $row) : ?>
         <li class="case">

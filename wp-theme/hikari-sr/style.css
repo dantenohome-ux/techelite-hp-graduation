@@ -460,6 +460,44 @@ a:hover { color: var(--c-accent); }
 .office__access-text { margin: 12px 0 0; font-size: var(--fs-m); line-height: 1.7; }
 
 /* ==========================================================
+   8g. サービス紹介
+   ========================================================== */
+.page-service .section--lg { padding-block: 80px; }
+.page-service .section-head { margin-bottom: 40px; }
+.page-service [id] { scroll-margin-top: 96px; }
+.page-menu { background: #fff; border-bottom: 1px solid var(--c-line); }
+.page-menu__list { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0 auto; padding-block: 24px; list-style: none; }
+.page-menu__chip { display: block; padding: 8px 18px; border: 1px solid var(--c-line); border-radius: 999px; background: #fff; color: var(--c-main); font-size: var(--fs-m); font-weight: 700; line-height: 1.5; text-decoration: none; }
+.page-menu__chip:hover { background: var(--c-sub-light); border-color: var(--c-sub); }
+.svc__row { display: flex; align-items: flex-start; gap: 64px; }
+.svc__summary { flex: 0 0 420px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.svc__title { margin: 4px 0 0; font-size: var(--fs-h2); line-height: 1.4; }
+.svc__price { margin: 0; font-family: var(--f-heading); font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; color: var(--c-accent-dark); }
+.svc__note { margin: 0; font-size: var(--fs-s); line-height: 1.6; color: var(--c-text-sub); }
+.svc__text { margin: 8px 0 0; font-size: var(--fs-l); line-height: 1.8; }
+.svc__detail { flex: 1 1 0; min-width: 0; padding: 36px; background: var(--c-bg-alt); }
+.section--alt .svc__detail { background: #fff; }
+.svc__group-title { margin: 0 0 10px; font-size: var(--fs-h4); line-height: 1.5; color: var(--c-main); }
+.svc__group-title:not(:first-child) { margin-top: 28px; }
+.svc__list { margin: 0; padding: 0; list-style: none; }
+.svc__list li { position: relative; padding: 5px 0 5px 18px; font-size: var(--fs-l); line-height: 1.7; }
+.svc__list li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); }
+.svc__flow-title { margin: 40px 0 16px; font-size: var(--fs-h4); line-height: 1.5; }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; align-items: start; }
+.flow__step { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+.flow__no { font-family: var(--f-heading); font-size: var(--fs-m); font-weight: 500; letter-spacing: 1.4px; color: var(--c-accent-dark); }
+.flow__name { font-family: var(--f-heading); font-size: var(--fs-h4); line-height: 1.5; }
+.flow__text { font-size: var(--fs-m); line-height: 1.7; color: var(--c-text-sub); }
+.svc__flow-note { margin: 16px 0 0; font-size: var(--fs-s); line-height: 1.6; color: var(--c-text-sub); }
+.price-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--c-line); border-radius: 12px; overflow: hidden; font-size: var(--fs-m); line-height: 1.7; text-align: left; }
+.price-table thead th { padding: 18px 28px; background: var(--c-sub-light); color: var(--c-main); font-weight: 700; }
+.price-table tbody th, .price-table tbody td { padding: 18px 28px; border-top: 1px solid var(--c-line); font-weight: 400; }
+.price-table tbody th { font-weight: 700; }
+.price-table th:nth-child(1), .price-table th:nth-child(2) { width: 30%; }
+.price-table__price { font-weight: 700; color: var(--c-accent-dark); }
+.price-note { margin: 24px 0 0; text-align: center; font-size: var(--fs-m); color: var(--c-text-sub); }
+
+/* ==========================================================
    9-0. TOP のタブレット対応（〜1100px）
    ========================================================== */
 @media (max-width: 1100px) {
@@ -482,6 +520,10 @@ a:hover { color: var(--c-accent); }
   .greeting--top .greeting__photo { height: 320px; max-width: 400px; }
   .office { flex-direction: column; gap: 32px; }
   .office__table, .office__access { flex: none; width: 100%; }
+  .svc__row { flex-direction: column; gap: 32px; }
+  .svc__summary { flex: none; width: 100%; }
+  .svc__detail { flex: none; width: 100%; padding: 28px 24px; }
+  .flow { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ==========================================================
@@ -600,6 +642,17 @@ a:hover { color: var(--c-accent); }
   .staff { padding: 24px 20px; gap: 16px; }
   .staff__avatar { width: 72px; height: 72px; }
   .office__map { height: 200px; }
+  .page-menu__list { padding-block: 16px; gap: 8px; }
+  .page-menu__chip { padding: 6px 14px; }
+  .svc__title { font-size: 24px; }
+  .flow { grid-template-columns: 1fr; }
+  .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td { display: block; }
+  .price-table th:nth-child(1), .price-table th:nth-child(2) { width: auto; }
+  .price-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .price-table tbody tr + tr { border-top: 1px solid var(--c-line); }
+  .price-table tbody th, .price-table tbody td { padding: 4px 20px; border-top: 0; }
+  .price-table tbody th { padding-top: 20px; }
+  .price-table tbody td:last-child { padding-bottom: 20px; font-size: var(--fs-s); color: var(--c-text-sub); }
   .news-row { flex-wrap: wrap; gap: 4px 12px; padding-block: 14px; }
   .news-row__title { flex-basis: 100%; }
   .cta-band__tel { align-items: center; text-align: center; }
