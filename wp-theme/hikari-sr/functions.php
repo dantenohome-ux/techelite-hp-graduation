@@ -33,7 +33,7 @@ add_action('after_setup_theme', 'hk_setup');
 function hk_enqueue_assets() {
     wp_enqueue_style(
         'hk-fonts',
-        'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap',
         [],
         null
     );

@@ -49,6 +49,40 @@ function hk_price($key, $with_tax_note = true) {
 }
 
 /**
+ * 繰り返しフィールド（ACF PRO のリピーター）の行を取得。未導入・未入力なら $default。
+ */
+function hk_rows($name, $post_id, $default) {
+    $rows = function_exists('get_field') ? get_field($name, $post_id) : null;
+    return (is_array($rows) && $rows) ? $rows : $default;
+}
+
+/**
+ * 料金を「3万円」「15万円」の短い表記に整形（カード見出し用）。万円で割り切れない場合は「円」。
+ */
+function hk_price_man($key) {
+    $n = hk_opt($key);
+    if (!is_numeric($n)) {
+        return '';
+    }
+    $n = (int) $n;
+    if ($n >= 10000 && $n % 10000 === 0) {
+        return number_format_i18n($n / 10000) . '万円';
+    }
+    return number_format_i18n($n) . '円';
+}
+
+/**
+ * 3サービスの料金表記（TOPのカード・サービス紹介・料金表で共通）。数字は Options 由来。
+ */
+function hk_service_prices() {
+    return [
+        'advisor' => '月' . hk_price_man('price_advisor') . '〜',
+        'subsidy' => '着手金' . hk_price_man('price_subsidy_fee') . '＋成功報酬' . hk_price('price_subsidy_rate'),
+        'rules'   => hk_price_man('price_rules') . '〜',
+    ];
+}
+
+/**
  * 電話番号を tel: リンク用に整形（ハイフン・空白を除去）。
  */
 function hk_tel_href($tel) {
@@ -103,3 +137,60 @@ function hk_menu_cta_class($classes, $item) {
     return $classes;
 }
 add_filter('nav_menu_css_class', 'hk_menu_cta_class', 10, 2);
+
+/**
+ * パンくずの項目を返す。[['label' => 表示名, 'url' => URL（現在地は空）], ...]
+ * トップは含めない（パーツ側で先頭に付ける）。
+ */
+function hk_breadcrumb_items() {
+    $items = [];
+
+    if (is_page()) {
+        $ancestors = array_reverse(get_post_ancestors(get_the_ID()));
+        foreach ($ancestors as $id) {
+            $items[] = ['label' => get_the_title($id), 'url' => get_permalink($id)];
+        }
+        $items[] = ['label' => get_the_title(), 'url' => ''];
+    } elseif (is_home()) {
+        $items[] = ['label' => 'コラム', 'url' => ''];
+    } elseif (is_singular('post')) {
+        $items[] = ['label' => 'コラム', 'url' => get_permalink((int) get_option('page_for_posts')) ?: home_url('/column/')];
+        $items[] = ['label' => get_the_title(), 'url' => ''];
+    } elseif (is_category()) {
+        $items[] = ['label' => 'コラム', 'url' => home_url('/column/')];
+        $items[] = ['label' => single_cat_title('', false), 'url' => ''];
+    } elseif (is_post_type_archive('news')) {
+        $items[] = ['label' => 'お知らせ', 'url' => ''];
+    } elseif (is_singular('news')) {
+        $items[] = ['label' => 'お知らせ', 'url' => home_url('/news/')];
+        $items[] = ['label' => get_the_title(), 'url' => ''];
+    } elseif (is_tax('news_cat')) {
+        $items[] = ['label' => 'お知らせ', 'url' => home_url('/news/')];
+        $items[] = ['label' => single_term_title('', false), 'url' => ''];
+    } elseif (is_404()) {
+        $items[] = ['label' => 'ページが見つかりません', 'url' => ''];
+    } else {
+        $items[] = ['label' => wp_get_document_title(), 'url' => ''];
+    }
+
+    return $items;
+}
+
+/**
+ * ページ末尾の「お問い合わせ帯」を出すか。
+ * プライバシーポリシー・お問い合わせ（入力／確認／完了）では出さない。
+ */
+function hk_show_cta_band() {
+    if (is_page('privacy') || is_404()) {
+        return false;
+    }
+    if (is_page()) {
+        $ancestors = get_post_ancestors(get_the_ID());
+        $root_id   = $ancestors ? end($ancestors) : get_the_ID();
+        $slug      = get_post_field('post_name', $root_id);
+        if ($slug === 'contact') {
+            return false;
+        }
+    }
+    return true;
+}
