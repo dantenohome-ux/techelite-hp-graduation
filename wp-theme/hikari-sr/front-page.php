@@ -1,0 +1,14 @@
+<?php
+/**
+ * トップページ（フロントページ）
+ * セクションは parts/ に分割。動的部分（お知らせ・コラム）は後続 Phase でループに置換する。
+ */
+if (!defined('ABSPATH')) {
+    exit;
+}
+get_header();
+?>
+<?php hk_part('top-hero'); ?>
+<?php hk_part('stat-block'); ?>
+<?php
+get_footer();
