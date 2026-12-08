@@ -60,15 +60,20 @@ register_taxonomy('news_cat', 'news', [
   'show_admin_column' => true,
   'show_in_rest'      => true,
   'rewrite'           => ['slug' => 'news/category', 'with_front' => false],
+  'capabilities'      => ['manage_terms' => 'do_not_allow', 'edit_terms' => 'do_not_allow',
+                          'delete_terms' => 'do_not_allow', 'assign_terms' => 'edit_news_items'],
 ]);
 ```
 
+※ `register_taxonomy()` は `register_post_type()` より先に実行する。後にすると、CPT の添付ファイル用URLのルールが `/news/category/law/` に先に一致し、404 になるため。
+
 | 項目 | 内容 |
 |---|---|
-| 分類の初期値 | 法改正（`law`）／事務所（`office`）／募集（`recruit`）。3つ以外は追加させない（管理画面で新規ターム作成の権限を外す） |
-| 一覧の表示件数 | 10件／ページ（`pre_get_posts` で news アーカイブに適用） |
+| 分類の初期値 | 法改正（`law`）／事務所（`office`）／募集（`recruit`）。テーマ有効後の初回に自動作成する。3つ以外は追加させない（新規作成・編集・削除の権限を外し、記事への割り当てのみ許可） |
+| 一覧の表示件数 | 10件／ページ（`pre_get_posts` で news アーカイブと分類別に適用。分類別は投稿タイプ `news` を明示する） |
 | トップへの出力 | 最新3件（`WP_Query`） |
-| 「募集」記事の末尾 | テンプレートで `news_cat = recruit` のとき「この件でお問い合わせ」ボタンを出力 |
+| 記事末尾のお問い合わせボタン | テンプレートで分類を判定して出力する。`recruit`＝「この件でお問い合わせ」、`law`＝「就業規則の見直しもご相談ください」（Figma の法改正記事のCTAに合わせる）。`office` は出力しない |
+| ダミーデータ | `blueprint.json` で、お知らせ6件を3分類に割り当てて登録する（開発環境のみ） |
 
 ## 5. 標準の投稿＝コラム
 
@@ -223,7 +228,7 @@ register_taxonomy('news_cat', 'news', [
 | `category.php` | コラムのカテゴリ別 |
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
-| `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
+| `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
 | `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
 
 ## 8. ナビゲーション
