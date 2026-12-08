@@ -11,6 +11,7 @@ define('HK_TOP_NEWS_COUNT', 3); // TOPに出すお知らせ件数（設計書 §
 
 require_once get_template_directory() . '/inc/defaults.php';
 require_once get_template_directory() . '/inc/helpers.php';
+require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/admin.php';
 
 /**

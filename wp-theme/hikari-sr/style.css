@@ -567,6 +567,23 @@ a.tag:hover { background: #d7e3f3; }
 .related-column__title { margin: 0 0 24px; font-size: var(--fs-h3); line-height: 1.5; color: var(--c-main); }
 
 /* ==========================================================
+   8j. お知らせ（一覧・詳細）
+   ========================================================== */
+.news-archive__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-line); }
+.news-item { position: relative; display: flex; align-items: center; gap: 16px; padding: 25px 16px; border-bottom: 1px solid var(--c-line); }
+.news-item:hover { background: var(--c-bg-alt); }
+.news-item__date { flex: none; width: 88px; font-size: var(--fs-m); line-height: 1.6; color: var(--c-text-sub); }
+.news-item__title { flex: 1 1 0; min-width: 0; font-size: var(--fs-l); line-height: 1.7; color: var(--c-text); text-decoration: none; }
+.news-item__title::after { content: ""; position: absolute; inset: 0; }
+.news-item:hover .news-item__title { color: var(--c-accent-dark); }
+.news-item:has(a:focus-visible) { outline: 3px solid var(--c-sub); outline-offset: -3px; }
+.news-item__arrow { flex: none; color: var(--c-accent-dark); font-size: var(--fs-h3); line-height: 1; }
+.post-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--c-line); font-size: var(--fs-m); }
+.post-nav a { color: var(--c-main); font-weight: 700; text-decoration: none; }
+.post-nav a:hover { text-decoration: underline; }
+.post-back { margin: 24px 0 0; }
+
+/* ==========================================================
    9-0. TOP のタブレット対応（〜1100px）
    ========================================================== */
 @media (max-width: 1100px) {
@@ -718,6 +735,11 @@ a.tag:hover { background: #d7e3f3; }
   .voice-item { padding: 24px 20px; }
   .chip { padding: 6px 14px; }
   .column-list { grid-template-columns: 1fr; gap: 16px; }
+  .news-item { flex-wrap: wrap; gap: 8px 12px; padding: 18px 8px; }
+  .news-item__date { width: auto; }
+  .news-item__title { flex-basis: calc(100% - 24px); order: 3; font-size: var(--fs-m); }
+  .news-item__arrow { order: 4; }
+  .post-back .btn { width: 100%; }
   .column-card { flex-direction: row; }
   .column-card__thumb { flex: 0 0 110px; aspect-ratio: auto; }
   .column-card__body { padding: 16px; }
