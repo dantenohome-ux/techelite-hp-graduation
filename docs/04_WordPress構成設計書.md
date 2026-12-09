@@ -231,13 +231,14 @@ register_taxonomy('news_cat', 'news', [
 | `page-about.php` ／ `page-service.php` ／ `page-voice.php` ／ `page-faq.php` | 各固定ページ |
 | `home.php` | コラム一覧（投稿ページ） |
 | `single.php` | コラム詳細 |
+| `page-contact.php` ／ `page-confirm.php` ／ `page-thanks.php` | お問い合わせの入力・確認・完了（`parts/contact-page.php` を共用） |
 | `archive-news.php` ／ `taxonomy-news_cat.php` | お知らせ一覧・分類別 |
 | `single-news.php` | お知らせ詳細 |
 | `category.php` | コラムのカテゴリ別 |
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
 | `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
-| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
 
 ## 8. ナビゲーション
 
@@ -256,7 +257,7 @@ register_taxonomy('news_cat', 'news', [
 | 画面 | 入力 `/contact/` → 確認 `/contact/confirm/` → 完了 `/contact/thanks/` |
 | 送信先 | `info@hikari-sr.jp` |
 | 自動返信 | あり（ご入力者宛）。差出人：事務所名／件名：「お問い合わせを受け付けました」 |
-| スパム対策 | reCAPTCHA v3 ＋ ハニーポット。リンク含みの本文は拒否 |
+| スパム対策 | reCAPTCHA v3 ＋ ハニーポット。リンク含みの本文は拒否。MW WP Form には標準機能がないため、テーマ側（`inc/contact-form.php`）の独自の検証ルールで実装する。reCAPTCHA は `wp-config.php` に `HK_RECAPTCHA_SITE_KEY`／`HK_RECAPTCHA_SECRET_KEY` を定義したときだけ有効（キーは制作側で取得し、公開前に設定する）。ハニーポットとリンク拒否は常に有効 |
 | 注意書き | 入力画面上部に固定表示。文言：「本フォームは、経営者さま・人事総務ご担当者さま向けのご相談窓口です。」（対象者のみを示す中立的な表現にし、会社側との関係を示す語は使わない） |
 | プライバシーポリシーへの記載 | reCAPTCHA（Google）の利用を「外部サービスの利用」の項目に明記する |
 
@@ -271,10 +272,19 @@ register_taxonomy('news_cat', 'news', [
 | 従業員数 | `employees` | セレクト | － | 〜9名／10〜29名／30〜50名／51名以上 |
 | ご希望の連絡方法 | `contact_method` | ラジオ | － | メール／電話 |
 | 来所かオンラインか | `style` | ラジオ | － | 来所／オンライン／どちらでも |
-| 個人情報への同意 | `agree` | チェックボックス | ○ | チェック必須。`/privacy/` へのリンク付き |
+| 個人情報の取り扱い（同意） | `agree` | チェックボックス（「同意する」） | ○ | チェック必須。項目名の下に、`/privacy/` へのリンク付きの説明を置く（確認画面の「個人情報の取り扱い／同意する」に合わせた構成） |
 
 - 受信メールの本文に、全入力項目＋送信日時＋送信元ページURLを含める。
 - 問い合わせデータは管理画面にも保存（取りこぼし防止）。保存期間・閲覧権限は管理者のみ。
+
+| 実装方針 | 内容 |
+|---|---|
+| フォームの管理 | フォーム本体は `inc/contact-form.html`、設定は `inc/contact-form.php` に持ち、テーマ有効後の初回にフォームと設定を自動登録する（登録済みなら上書きしない）。3ページ（入力・確認・完了）の本文は、空または開発用のダミー本文のときだけ、ショートコード `[mwform_formkey]` を入れる |
+| テンプレート | `page-contact.php`／`page-confirm.php`／`page-thanks.php`（共通本体は `parts/contact-page.php`）。ステップ表示（入力→確認→完了）と、入力画面の右カラム（電話・来所・オンライン）を出力する |
+| 検証メッセージ | 翻訳ファイルに頼らず、設定に日本語を直接指定する |
+| 受信メールの追加タグ | `{send_datetime}`（送信日時）、`{source_url}`（送信元ページURL）をテーマ側で追加する |
+| 電話番号欄 | 1つのテキスト欄とし、数字とハイフンの形式をチェックする |
+| 開発環境 | Playground ではメールを送れないため、送信せずログ（`/wp-content/uploads/mail.log`）に書き出す。実際の配信は本番で確認する |
 
 ## 10. ユーザー権限
 
