@@ -1,0 +1,67 @@
+<div class="cform">
+  <p class="cform__notice">本フォームは、経営者さま・人事総務ご担当者さま向けのご相談窓口です。</p>
+
+  <div class="cform__field">
+    <label class="cform__label" for="cf-name">お名前<span class="req">必須</span></label>
+    [mwform_text name="name" id="cf-name" size="40" maxlength="50" placeholder="例：山田 太郎"]
+  </div>
+
+  <div class="cform__field">
+    <label class="cform__label" for="cf-company">会社名<span class="req">必須</span></label>
+    [mwform_text name="company" id="cf-company" size="40" maxlength="100" placeholder="例：株式会社〇〇"]
+  </div>
+
+  <div class="cform__field">
+    <label class="cform__label" for="cf-email">メールアドレス<span class="req">必須</span></label>
+    [mwform_email name="email" id="cf-email" size="40" maxlength="100" placeholder="例：info@example.co.jp"]
+  </div>
+
+  <div class="cform__field" role="group" aria-labelledby="cf-category-label">
+    <span class="cform__label" id="cf-category-label">相談の種類<span class="req">必須</span></span>
+    [mwform_radio name="category" children="顧問契約について,助成金について,就業規則について,その他"]
+  </div>
+
+  <div class="cform__field">
+    <label class="cform__label" for="cf-message">相談内容<span class="req">必須</span></label>
+    [mwform_textarea name="message" id="cf-message" cols="50" rows="7" maxlength="3000" placeholder="ご相談の内容を、できる範囲でご記入ください。"]
+  </div>
+
+  <div class="cform__field">
+    <label class="cform__label" for="cf-tel">電話番号<span class="opt">任意</span></label>
+    [mwform_text name="tel" id="cf-tel" size="20" maxlength="20" placeholder="例：045-000-0000" conv_half_alphanumeric="true"]
+  </div>
+
+  <div class="cform__field">
+    <label class="cform__label" for="cf-employees">従業員数<span class="opt">任意</span></label>
+    [mwform_select name="employees" id="cf-employees" children=":選択してください,〜9名,10〜29名,30〜50名,51名以上"]
+  </div>
+
+  <div class="cform__field" role="group" aria-labelledby="cf-contact_method-label">
+    <span class="cform__label" id="cf-contact_method-label">ご希望の連絡方法<span class="opt">任意</span></span>
+    [mwform_radio name="contact_method" children="メール,電話"]
+  </div>
+
+  <div class="cform__field" role="group" aria-labelledby="cf-style-label">
+    <span class="cform__label" id="cf-style-label">来所かオンラインか<span class="opt">任意</span></span>
+    [mwform_radio name="style" children="来所,オンライン,どちらでも"]
+  </div>
+
+  <div class="cform__field cform__field--consent" role="group" aria-labelledby="cf-agree-label">
+    <span class="cform__label" id="cf-agree-label">個人情報の取り扱い<span class="req">必須</span></span>
+    <p class="cform__help"><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>（新しいタブで開きます）をご確認のうえ、同意をお願いします。</p>
+    [mwform_checkbox name="agree" children="同意する"]
+  </div>
+
+  <div class="cform__hp" aria-hidden="true">
+    <label for="cf-website">この欄は入力しないでください</label>
+    [mwform_text name="website" id="cf-website" show_error="false"]
+  </div>
+  [mwform_hidden name="recaptcha_token"]
+
+  <div class="cform__actions">
+    [mwform_bback class="btn btn--outline btn--lg"]戻って修正する[/mwform_bback]
+    [mwform_bconfirm class="btn btn--accent btn--lg"]確認画面へ[/mwform_bconfirm]
+    [mwform_bsubmit name="submit" class="btn btn--accent btn--lg"]送信する[/mwform_bsubmit]
+  </div>
+  [mwform_error keys="recaptcha_token,website"]
+</div>
