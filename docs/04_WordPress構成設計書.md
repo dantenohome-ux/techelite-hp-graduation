@@ -92,7 +92,13 @@ register_taxonomy('news_cat', 'news', [
 
 ## 6. ACF 設計
 
-プラグイン：Advanced Custom Fields（フィールドグループは JSON 同期をテーマ内 `acf-json/` に保存）
+プラグイン：Advanced Custom Fields PRO（フィールドグループは JSON 同期をテーマ内 `acf-json/` に保存）
+
+| 項目 | 内容 |
+|---|---|
+| 保存先 | `acf-json/group_hk_*.json`（9グループ）。A〜D の4つ、事務所案内、お客様の声、よくあるご質問、トップページ、SEO |
+| 表示ルール | Options ページ＝`site-info`、トップ＝フロントページ、SEO＝すべての固定ページ。事務所案内・お客様の声・よくあるご質問は、固定ページのスラッグで指定する独自ルール `hk_page_slug`（`inc/acf-options.php`）を使う。標準の「ページ」ルールは ID 指定で、環境が変わると外れるため |
+| Options ページ | `inc/acf-options.php` で登録（権限 `manage_options`）。ACF PRO が無い環境では登録されず、`defaults.php` の既定値で表示する |
 
 ### 6.1 Options ページ「サイト共通情報」（親スラッグ `site-info`）
 
@@ -125,6 +131,8 @@ register_taxonomy('news_cat', 'news', [
 | 開業年数（年目） | `stat_open_years` | 数値 | ○ | 9（トップの実績「開業9年目」に出力） |
 | 実績の注記 | `stat_note` | テキスト | － | 「受給をお約束するものではありません」等 |
 
+**グループB の入力チェック**：支給決定件数が申請件数を超える場合は保存できない（`inc/acf-options.php`）。
+
 **グループC：料金の目安（税別）**
 
 | ラベル | 名前 | 型 | 必須 | 備考 |
@@ -155,7 +163,7 @@ register_taxonomy('news_cat', 'news', [
 
 | ラベル | 名前 | 型 | 必須 |
 |---|---|---|---|
-| 所長 写真 | `boss_photo` | 画像 | ○ |
+| 所長 写真 | `boss_photo` | 画像 | －（素材が届くまで枠で表示するため任意。届いたら登録） |
 | 所長 氏名・資格 | `boss_name` | テキスト | ○ |
 | 所長 経歴 | `boss_career` | テキストエリア | ○ |
 | 所長 ひとこと | `boss_message` | テキスト | ○ |
@@ -191,10 +199,10 @@ register_taxonomy('news_cat', 'news', [
 
 | ラベル | 名前 | 型 | 必須 |
 |---|---|---|---|
-| キャッチコピー | `hero_title` | テキスト | ○ |
+| キャッチコピー | `hero_title` | テキストエリア（改行位置で行を分ける） | ○ |
 | サブコピー | `hero_sub` | テキスト | ○ |
-| 選ばれる理由（リピーター `reasons`、3行：見出し・本文） | `reasons` | リピーター | ○ |
-| お悩みリスト（リピーター `worries`） | `worries` | リピーター | ○ |
+| 選ばれる理由（リピーター `reasons`、3行固定：見出し `reason_title`・本文 `reason_body`） | `reasons` | リピーター | ○ |
+| お悩みリスト（リピーター `worries`、3〜6行：`worry_text`） | `worries` | リピーター | ○ |
 | 所長ごあいさつ | `top_greeting` | テキストエリア | ○ |
 
 ### 6.3 SEO用フィールド（全固定ページ共通）

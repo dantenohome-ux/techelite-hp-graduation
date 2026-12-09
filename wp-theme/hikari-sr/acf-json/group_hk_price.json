@@ -1,0 +1,133 @@
+{
+    "key": "group_hk_price",
+    "title": "C：料金の目安（税別）",
+    "fields": [
+        {
+            "key": "field_hk_price_advisor",
+            "label": "顧問契約 月額（円〜）",
+            "name": "price_advisor",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "例：30000（半角数字のみ。表示時に「3万円〜（税別）」へ整形されます）",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "30000",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "円"
+        },
+        {
+            "key": "field_hk_price_advisor_note",
+            "label": "顧問契約 補足",
+            "name": "price_advisor_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：従業員数により変動します",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_price_subsidy_fee",
+            "label": "助成金 着手金（円）",
+            "name": "price_subsidy_fee",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "例：30000",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "30000",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "円"
+        },
+        {
+            "key": "field_hk_price_subsidy_rate",
+            "label": "助成金 成功報酬（%）",
+            "name": "price_subsidy_rate",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "受け取った助成金の額に対する割合。例：20",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "20",
+            "default_value": "",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "prepend": "",
+            "append": "%"
+        },
+        {
+            "key": "field_hk_price_rules",
+            "label": "就業規則 作成（円〜）",
+            "name": "price_rules",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "例：150000",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "150000",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "円"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-info"
+            }
+        ]
+    ],
+    "menu_order": 2,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "料金はすべて税別です。数字は半角で入力してください。",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}

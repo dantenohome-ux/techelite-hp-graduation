@@ -1,0 +1,197 @@
+{
+    "key": "group_hk_about",
+    "title": "事務所案内",
+    "fields": [
+        {
+            "key": "field_hk_boss_photo",
+            "label": "所長 写真",
+            "name": "boss_photo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "縦長（約5:6）に中央で切り抜いて表示されます。未設定の間は枠が表示されます。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp"
+        },
+        {
+            "key": "field_hk_boss_name",
+            "label": "所長 氏名・資格",
+            "name": "boss_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：所長　社会保険労務士　丸山 浩之",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_boss_career",
+            "label": "所長 経歴",
+            "name": "boss_career",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "200字前後。入力した改行は、そのまま表示に反映されます。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_hk_boss_message",
+            "label": "所長 ひとこと",
+            "name": "boss_message",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "30字前後。例：担当が変わらず、最後まで私が対応します。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": 60,
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_staff",
+            "label": "スタッフ",
+            "name": "staff",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "有資格スタッフのみ登録します（顔写真・事務スタッフは載せません）。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "スタッフを追加",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_hk_staff_name",
+                    "label": "姓",
+                    "name": "staff_name",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "例：佐藤",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_hk_staff"
+                },
+                {
+                    "key": "field_hk_staff_license",
+                    "label": "資格",
+                    "name": "staff_license",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "例：社会保険労務士",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_hk_staff"
+                },
+                {
+                    "key": "field_hk_staff_comment",
+                    "label": "ひとこと",
+                    "name": "staff_comment",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "例：「日々の小さな疑問にも、わかりやすくお答えします。」",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 2,
+                    "new_lines": "",
+                    "parent_repeater": "field_hk_staff"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "hk_page_slug",
+                "operator": "==",
+                "value": "about"
+            }
+        ]
+    ],
+    "menu_order": 4,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}

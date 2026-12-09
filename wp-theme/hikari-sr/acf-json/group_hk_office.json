@@ -1,0 +1,261 @@
+{
+    "key": "group_hk_office",
+    "title": "A：事務所情報",
+    "fields": [
+        {
+            "key": "field_hk_office_name",
+            "label": "事務所名",
+            "name": "office_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：ひかり社会保険労務士事務所",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_zip",
+            "label": "郵便番号",
+            "name": "office_zip",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：231-0015（ハイフンあり）",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "231-0015",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_address",
+            "label": "住所",
+            "name": "office_address",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：神奈川県横浜市中区尾上町1丁目2番3号 ひかりビル5階",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_tel",
+            "label": "電話",
+            "name": "office_tel",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：045-123-4567（電話ボタンの発信先にも使われます）",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "045-123-4567",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_fax",
+            "label": "FAX",
+            "name": "office_fax",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：045-123-4568",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "045-123-4568",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_mail",
+            "label": "メール",
+            "name": "office_mail",
+            "aria-label": "",
+            "type": "email",
+            "instructions": "例：info@hikari-sr.jp",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_hours",
+            "label": "営業時間",
+            "name": "office_hours",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "1行目がお問い合わせ帯などに表示されます。例：平日9:00〜18:00（土日祝休み）／2行目に夜間・土曜の対応を記入",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_hk_office_access",
+            "label": "アクセス文",
+            "name": "office_access",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "1行目＝最寄り駅からの案内、2行目＝駐車場など。例：JR根岸線 関内駅から徒歩6分。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_hk_office_map",
+            "label": "地図",
+            "name": "office_map",
+            "aria-label": "",
+            "type": "oembed",
+            "instructions": "Google マップの共有URL、または埋め込みコード（iframe）を貼り付けます。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "width": "",
+            "height": ""
+        },
+        {
+            "key": "field_hk_office_area",
+            "label": "対応エリア",
+            "name": "office_area",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：事務所から車で1時間ほど／オンラインは全国",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_reg_no",
+            "label": "登録番号",
+            "name": "office_reg_no",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：第14123456号",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_office_assoc",
+            "label": "所属会",
+            "name": "office_assoc",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：神奈川県社会保険労務士会",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-info"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "フッター・事務所案内・お問い合わせに表示されます。",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}

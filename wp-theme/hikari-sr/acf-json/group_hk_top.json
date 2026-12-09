@@ -1,0 +1,196 @@
+{
+    "key": "group_hk_top",
+    "title": "トップページ",
+    "fields": [
+        {
+            "key": "field_hk_hero_title",
+            "label": "キャッチコピー",
+            "name": "hero_title",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "改行位置で行が分かれます。例：担当は変わりません。（改行）最後まで、所長が対応します。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_hk_hero_sub",
+            "label": "サブコピー",
+            "name": "hero_sub",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "80字前後。「必ず受給」「確実に」などの表現は入力しないでください。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_hk_reasons",
+            "label": "選ばれる理由",
+            "name": "reasons",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "3件で表示されます。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "pagination": 0,
+            "min": 3,
+            "max": 3,
+            "collapsed": "",
+            "button_label": "行を追加",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_hk_reason_title",
+                    "label": "見出し",
+                    "name": "reason_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "例：助成金の実績",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_hk_reasons"
+                },
+                {
+                    "key": "field_hk_reason_body",
+                    "label": "本文",
+                    "name": "reason_body",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "60字前後。「必ず受給」「確実に」などの表現は入力しないでください。",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "new_lines": "",
+                    "parent_repeater": "field_hk_reasons"
+                }
+            ]
+        },
+        {
+            "key": "field_hk_worries",
+            "label": "お悩みリスト",
+            "name": "worries",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "3〜6件。「〜したい」「〜が不安」など、お客様の言葉で書きます。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "pagination": 0,
+            "min": 3,
+            "max": 6,
+            "collapsed": "",
+            "button_label": "お悩みを追加",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_hk_worry_text",
+                    "label": "お悩み",
+                    "name": "worry_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "例：使える助成金があるか、知りたい",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_hk_worries"
+                }
+            ]
+        },
+        {
+            "key": "field_hk_top_greeting",
+            "label": "所長ごあいさつ",
+            "name": "top_greeting",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "150字前後。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 5,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 7,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}
