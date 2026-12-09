@@ -27,6 +27,8 @@
 | 実績の数字・料金・事例・事務所情報 | **ACF Options ページ** | 管理画面「サイト共通情報」 | 所長 | 複数ページに出る数字を一元管理 |
 | お問い合わせ（入力・確認・完了） | プラグイン（MW WP Form） | `contact` ／ `contact/confirm` ／ `contact/thanks` | － | 確認画面・自動返信が必要 |
 
+**固定ページの本文（`the_content()`）**：事務所案内・サービス紹介・お客様の声・よくあるご質問は、主な内容を ACF で管理する。あわせて、管理画面の本文エディタに入力した内容を、ページ末尾の「補足」として表示する（`parts/page-extra.php`。本文が空なら何も出さない）。お知らせの追記・注意書きなどに使う。ACF が使えない環境でも、本文エディタから内容を足せる。
+
 ## 3. URL・パーマリンク
 
 | 設定 | 値 |
@@ -83,7 +85,7 @@ register_taxonomy('news_cat', 'news', [
 | カテゴリ | 助成金（`subsidy`）／就業規則（`rules`）／労働時間・残業代（`working-hours`）／その他の労務（`other`）。「未分類」は削除し、既定カテゴリを `other` に変更 |
 | タグ | 使用しない（管理画面から非表示） |
 | 執筆者表示 | 姓＋資格（ユーザー表示名を「〇〇（社会保険労務士）」の形式で設定。顔写真・フルネームは出さない） |
-| アイキャッチ | 任意。未設定時は共通の代替表示（淡い青の枠）。画像素材が用意できた場合は差し替える |
+| アイキャッチ | 任意。未設定時は共通の代替表示（淡い青の枠）。画像素材が用意できた場合は差し替える（開発環境では `blueprint.json` が仮の画像を自動設定。本番には含まれない） |
 | 初期データ | 書きためた3本を登録（開発環境では `blueprint.json` が、カテゴリ4つ・執筆者「佐藤（社会保険労務士）」・仮の記事6本を作成する。本番の初期データは別途登録） |
 | 関連コラム | 詳細の末尾に、同じカテゴリの3件を表示。足りない場合は新着で補う |
 | 関連サービスの案内 | 詳細の末尾に、カテゴリに応じたサービス（助成金／就業規則／顧問契約）への案内とお問い合わせボタンを表示 |
@@ -113,7 +115,7 @@ register_taxonomy('news_cat', 'news', [
 | FAX | `office_fax` | テキスト | － | 045-123-4568 |
 | メール | `office_mail` | メール | ○ | info@hikari-sr.jp |
 | 営業時間 | `office_hours` | テキストエリア | ○ | 平日9:00〜18:00（土日祝休み）。事前連絡で夜間・土曜も可 |
-| アクセス文 | `office_access` | テキストエリア | ○ | 関内駅から徒歩6分。駐車場なし（近隣コインパーキングを案内） |
+| アクセス文 | `office_access` | テキストエリア | ○ | JR根岸線 関内駅から徒歩6分。（改行）駐車場なし（近隣のコインパーキングをご案内します）。フッターには1行目のみ表示 |
 | 地図 | `office_map` | oEmbed／URL | － | Google マップの埋め込み |
 | 対応エリア | `office_area` | テキスト | ○ | 事務所から車で1時間ほど／オンラインは全国 |
 | 登録番号 | `office_reg_no` | テキスト | － | 第14123456号 |
@@ -211,8 +213,8 @@ register_taxonomy('news_cat', 'news', [
 
 | ラベル | 名前 | 型 | 必須 | 備考 |
 |---|---|---|---|---|
-| ページタイトル（title） | `seo_title` | テキスト | － | 30字前後。未入力時は「ページ名｜事務所名」を自動生成 |
-| ページの説明（description） | `seo_description` | テキストエリア | － | 80〜120字。未入力時は本文冒頭から自動生成 |
+| ページタイトル（title） | `seo_title` | テキスト | － | 30字前後。入力した文字の末尾に「｜事務所名」を自動で付ける（事務所名は入力しない）。未入力時は「ページ名｜事務所名」を自動生成。トップのみ、入力した文字をそのままタイトルにする |
+| ページの説明（description） | `seo_description` | テキストエリア | － | 80〜120字。未入力時は抜粋（固定ページにも抜粋欄あり）、なければ本文冒頭110字から自動生成 |
 
 お知らせ・コラムは、記事タイトルと本文冒頭から自動生成し、個別入力欄は設けない。
 
@@ -237,8 +239,8 @@ register_taxonomy('news_cat', 'news', [
 | `category.php` | コラムのカテゴリ別 |
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
-| `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
-| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
+| `parts/` | 共通：`breadcrumb` ／ `page-extra`（固定ページの本文＝補足） ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示、不要メニューの非表示、ダッシュボードの整理） |
 
 ## 8. ナビゲーション
 
@@ -247,7 +249,7 @@ register_taxonomy('news_cat', 'news', [
 | グローバルナビ（`global`） | 事務所案内／サービス紹介／お客様の声／よくあるご質問／お知らせ／コラム／お問い合わせ（CTAクラス付与） | カスタムメニューで管理。SPはハンバーガー。表示中のページの項目に `current-menu-item` と `aria-current="page"` を付ける（コラム詳細・お知らせ詳細・お問い合わせの確認／完了は、それぞれ「コラム」「お知らせ」「お問い合わせ」が現在地） |
 | フッターナビ（`footer`） | 上記＋プライバシーポリシー | |
 | 固定CTA（SP） | お問い合わせ／電話（`tel:`） | `parts/cta-contact` と別に、画面下固定の要素として出力 |
-| パンくず | トップ＞階層 | 自前実装（プラグイン不使用）。構造化データ（BreadcrumbList）を出力 |
+| パンくず | ホーム＞階層（先頭は「ホーム」。Figma に合わせる） | 自前実装（プラグイン不使用）。構造化データ（BreadcrumbList）を出力 |
 
 ## 9. お問い合わせフォーム
 
@@ -259,7 +261,7 @@ register_taxonomy('news_cat', 'news', [
 | 自動返信 | あり（ご入力者宛）。差出人：事務所名／件名：「お問い合わせを受け付けました」 |
 | スパム対策 | reCAPTCHA v3 ＋ ハニーポット。リンク含みの本文は拒否。MW WP Form には標準機能がないため、テーマ側（`inc/contact-form.php`）の独自の検証ルールで実装する。reCAPTCHA は `wp-config.php` に `HK_RECAPTCHA_SITE_KEY`／`HK_RECAPTCHA_SECRET_KEY` を定義したときだけ有効（キーは制作側で取得し、公開前に設定する）。ハニーポットとリンク拒否は常に有効 |
 | 注意書き | 入力画面上部に固定表示。文言：「本フォームは、経営者さま・人事総務ご担当者さま向けのご相談窓口です。」（対象者のみを示す中立的な表現にし、会社側との関係を示す語は使わない） |
-| プライバシーポリシーへの記載 | reCAPTCHA（Google）の利用を「外部サービスの利用」の項目に明記する |
+| プライバシーポリシーへの記載 | reCAPTCHA（Google）と Google Fonts の利用を「外部サービスの利用」の項目に明記する（本文は7項目構成。開発環境では `blueprint.json` が仮の本文を登録） |
 
 | 項目 | name | 型 | 必須 | バリデーション |
 |---|---|---|---|---|
@@ -317,13 +319,13 @@ register_taxonomy('news_cat', 'news', [
 ## 12. SEO・表示
 
 - title／description は固定ページごとに入力欄（ACF §6.3 の `seo_title`／`seo_description`）を用意。未入力時は自動生成。
-  - title の形式は「ページ名｜事務所名」（区切りは全角の縦線、前後に空白なし）。
-  - description は、未入力なら本文（または抜粋）の冒頭110字。コラム一覧・お知らせ一覧・お問い合わせは固定の文章。
+  - title の形式は「ページ名｜事務所名」（区切りは全角の縦線、前後に空白なし）。`seo_title` に入力した場合も末尾に「｜事務所名」を付ける（入力は事務所名を除いた30字前後）。トップのみ、入力した文字をそのままタイトルにする。
+  - description は、未入力なら抜粋（固定ページにも抜粋欄を設ける）、なければ本文の冒頭110字。コラム一覧・お知らせ一覧・お問い合わせは固定の文章。
 - OGP 画像は共通のものを1枚（`assets/img/ogp.png`、1200×630。公開前に事務所のロゴ・写真入りへ差し替え）。
 - 確認画面・完了画面・404・検索結果は `noindex` とする。
 - 存在しない URL は、トップへ転送せず 404 を返す（固定ページの URL 規則が個別に作られる設定では、規則に合わない URL がトップ扱いになるため、`parse_request` で 404 にする）。
-- XML サイトマップは WordPress 標準（`/wp-sitemap.xml`）を使う。
-- 画像は WebP 変換、遅延読み込み。
+- XML サイトマップは WordPress 標準（`/wp-sitemap.xml`）を使う。確認・完了ページ（noindex）と投稿者のページ（コラム一覧へ移動）は載せない。
+- 画像は WebP 変換（アップロード時に各サイズを WebP で作成。`functions.php`）、遅延読み込み（WordPress 標準の `loading="lazy"`）。
 - 構造化データ：LocalBusiness（トップのみ、事務所情報）、BreadcrumbList（トップ以外）。
 - 広告表現のルール：「必ず受給」「確実に」等の表現を入力しないよう、ACFの指示文に注意を表示。
 
