@@ -1,0 +1,65 @@
+{
+    "key": "group_hk_seo",
+    "title": "SEO（検索結果の表示）",
+    "fields": [
+        {
+            "key": "field_hk_seo_title",
+            "label": "ページタイトル（title）",
+            "name": "seo_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "30字前後。未入力の場合は「ページ名｜事務所名」が自動で入ります。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": 70,
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_seo_description",
+            "label": "ページの説明（description）",
+            "name": "seo_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "80〜120字。未入力の場合は本文の冒頭から自動で作られます。「必ず受給」「確実に」などの表現は入力しないでください。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": 200,
+            "rows": 3,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            }
+        ]
+    ],
+    "menu_order": 8,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "検索結果に表示される文章です。",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}

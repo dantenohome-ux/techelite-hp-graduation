@@ -1,0 +1,91 @@
+{
+    "key": "group_hk_faq",
+    "title": "よくあるご質問",
+    "fields": [
+        {
+            "key": "field_hk_faqs",
+            "label": "よくあるご質問",
+            "name": "faqs",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "先頭の3件は、開いた状態で表示されます。",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "質問を追加",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_hk_faq_q",
+                    "label": "質問",
+                    "name": "faq_q",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "例：顧問契約でなくても、相談できますか？",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "",
+                    "default_value": "",
+                    "maxlength": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_hk_faqs"
+                },
+                {
+                    "key": "field_hk_faq_a",
+                    "label": "回答",
+                    "name": "faq_a",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "簡潔に。「必ず受給」「確実に」などの表現は入力しないでください。",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "tabs": "all",
+                    "toolbar": "basic",
+                    "media_upload": 0,
+                    "delay": 0,
+                    "parent_repeater": "field_hk_faqs"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "hk_page_slug",
+                "operator": "==",
+                "value": "faq"
+            }
+        ]
+    ],
+    "menu_order": 6,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}

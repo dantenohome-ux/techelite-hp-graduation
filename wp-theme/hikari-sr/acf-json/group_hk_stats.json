@@ -1,0 +1,175 @@
+{
+    "key": "group_hk_stats",
+    "title": "B：実績の数字",
+    "fields": [
+        {
+            "key": "field_hk_stat_clients",
+            "label": "顧問先数",
+            "name": "stat_clients",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "例：38",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "38",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "社"
+        },
+        {
+            "key": "field_hk_stat_applied",
+            "label": "助成金 申請件数",
+            "name": "stat_applied",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "直近の集計期間での申請件数。例：45",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "45",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "件"
+        },
+        {
+            "key": "field_hk_stat_granted",
+            "label": "助成金 支給決定件数",
+            "name": "stat_granted",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "申請件数以下の数字を入力してください。例：42",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "42",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "件"
+        },
+        {
+            "key": "field_hk_stat_period",
+            "label": "集計期間",
+            "name": "stat_period",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：2023年11月〜2026年10月",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_hk_stat_years",
+            "label": "社労士歴（年）",
+            "name": "stat_years",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "例：14",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "14",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "年"
+        },
+        {
+            "key": "field_hk_stat_open_years",
+            "label": "開業年数（年目）",
+            "name": "stat_open_years",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "トップの「開業◯年目」に表示されます。例：9",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "9",
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "step": 1,
+            "prepend": "",
+            "append": "年目"
+        },
+        {
+            "key": "field_hk_stat_note",
+            "label": "実績の注記",
+            "name": "stat_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "例：助成金の受給をお約束するものではありません。「必ず受給」「確実に」などの表現は入力しないでください。",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-info"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "トップ・サービス紹介の実績に表示されます。数字を変えると、すべてのページに反映されます。",
+    "show_in_rest": 0,
+    "modified": 1796800000
+}
