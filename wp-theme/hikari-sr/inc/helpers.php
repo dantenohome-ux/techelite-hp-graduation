@@ -114,12 +114,15 @@ function hk_fallback_menu($location = 'global') {
     }
     echo '<ul class="' . esc_attr($location) . '-nav__list">';
     foreach ($items as $item) {
-        $url   = home_url($item[1]);
-        $class = ($item[1] === '/contact/' && $location === 'global') ? ' is-cta' : '';
+        $url     = home_url($item[1]);
+        $class   = ($item[1] === '/contact/' && $location === 'global') ? ' is-cta' : '';
+        $current = hk_nav_is_current($item[1]);
         printf(
-            '<li class="menu-item%s"><a href="%s">%s</a></li>',
+            '<li class="menu-item%s%s"><a href="%s"%s>%s</a></li>',
             esc_attr($class),
+            $current ? ' current-menu-item' : '',
             esc_url($url),
+            $current ? ' aria-current="page"' : '',
             esc_html($item[0])
         );
     }
@@ -137,6 +140,49 @@ function hk_menu_cta_class($classes, $item) {
     return $classes;
 }
 add_filter('nav_menu_css_class', 'hk_menu_cta_class', 10, 2);
+
+/**
+ * ナビの項目が、いま表示しているページ（またはその配下）か。$path は「/column/」のようなサイト内パス。
+ * 標準の判定は固定ページだけなので、コラム詳細（投稿）・お知らせ（CPT）・お問い合わせの確認／完了も含める。
+ */
+function hk_nav_is_current($path) {
+    $path = untrailingslashit((string) $path);
+    switch ($path) {
+        case '':
+            return is_front_page();
+        case '/column':
+            return is_home() || is_singular('post') || is_category();
+        case '/news':
+            return is_post_type_archive('news') || is_singular('news') || is_tax('news_cat');
+        case '/contact':
+            return function_exists('hk_is_contact_page') && hk_is_contact_page();
+    }
+    if (is_page() && !is_front_page()) {
+        $current = wp_parse_url(get_permalink(get_queried_object_id()), PHP_URL_PATH);
+        return untrailingslashit((string) $current) === $path;
+    }
+    return false;
+}
+
+/**
+ * wp_nav_menu の項目に、現在地のクラスと aria-current を付ける（見た目は CSS の .current-menu-item）。
+ */
+function hk_menu_current_class($classes, $item) {
+    $path = wp_parse_url($item->url, PHP_URL_PATH);
+    if ($path && hk_nav_is_current(preg_replace('#^' . preg_quote(untrailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH)), '#') . '#', '', $path))) {
+        $classes[] = 'current-menu-item';
+    }
+    return $classes;
+}
+add_filter('nav_menu_css_class', 'hk_menu_current_class', 10, 2);
+
+function hk_menu_current_attr($atts, $item) {
+    if (in_array('current-menu-item', (array) $item->classes, true)) {
+        $atts['aria-current'] = 'page';
+    }
+    return $atts;
+}
+add_filter('nav_menu_link_attributes', 'hk_menu_current_attr', 10, 2);
 
 /**
  * パンくずの項目を返す。[['label' => 表示名, 'url' => URL（現在地は空）], ...]

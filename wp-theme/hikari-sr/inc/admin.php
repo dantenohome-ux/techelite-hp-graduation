@@ -42,3 +42,52 @@ function hk_disable_tags() {
     unregister_taxonomy_for_object_type('post_tag', 'post');
 }
 add_action('init', 'hk_disable_tags');
+
+/**
+ * 制作側のアカウントか。制作側は、管理画面のメニューをすべて使える。
+ * 既定は「admin」。wp-config.php で HK_DEVELOPERS（ログイン名の配列）を定義すると差し替えられる。
+ */
+function hk_is_developer() {
+    $user = wp_get_current_user();
+    if (!$user || !$user->exists()) {
+        return false;
+    }
+    $logins = defined('HK_DEVELOPERS') ? (array) HK_DEVELOPERS : ['admin'];
+    return in_array($user->user_login, apply_filters('hk_developer_logins', $logins), true);
+}
+
+/**
+ * 所長（制作側以外）の管理画面から、不要なメニューを外して誤操作を防ぐ（設計書 §10）。
+ * 外すのは表示だけで、権限は変えない。制作側は URL で直接開ける。
+ * お問い合わせデータ（MW WP Form の保存データ）だけは、所長が見られるよう独立したメニューにする。
+ */
+function hk_cleanup_admin_menu() {
+    if (hk_is_developer()) {
+        return;
+    }
+    foreach ([
+        'edit-comments.php',                      // コメント（使わない）
+        'themes.php',                             // 外観
+        'plugins.php',                            // プラグイン
+        'tools.php',                              // ツール
+        'options-general.php',                    // 設定
+        'edit.php?post_type=mw-wp-form',          // MW WP Form（フォームの設定は制作側のみ）
+        'edit.php?post_type=acf-field-group',     // ACF（フィールドの設定は制作側のみ）
+    ] as $slug) {
+        remove_menu_page($slug);
+    }
+    if (post_type_exists('mw-wp-form')) {
+        add_menu_page('お問い合わせデータ', 'お問い合わせデータ', 'manage_options', 'admin.php?page=mw-wp-form-save-data', '', 'dashicons-email-alt', 26);
+    }
+}
+add_action('admin_menu', 'hk_cleanup_admin_menu', 999);
+
+/**
+ * ダッシュボードのうち、事務所の運用に関係のない枠（WordPress ニュース・クイックドラフト・ようこそ）を外す。
+ */
+function hk_cleanup_dashboard() {
+    remove_action('welcome_panel', 'wp_welcome_panel');
+    remove_meta_box('dashboard_primary', 'dashboard', 'side');
+    remove_meta_box('dashboard_quick_press', 'dashboard', 'side');
+}
+add_action('wp_dashboard_setup', 'hk_cleanup_dashboard');
