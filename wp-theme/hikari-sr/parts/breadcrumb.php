@@ -9,7 +9,7 @@ if (is_front_page()) {
     return;
 }
 
-$crumbs = array_merge([['label' => 'トップ', 'url' => home_url('/')]], hk_breadcrumb_items());
+$crumbs = array_merge([['label' => 'ホーム', 'url' => home_url('/')]], hk_breadcrumb_items());
 
 $schema = [
     '@context'        => 'https://schema.org',

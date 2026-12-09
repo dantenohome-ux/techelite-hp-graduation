@@ -9,6 +9,11 @@ $tel = hk_opt('office_tel');
 ?>
 </main>
 
+<?php
+// アクセス文は、1行目（最寄り駅からの徒歩）だけをフッターに出す。駐車場などの補足は事務所案内に載せる
+$access_lines = preg_split('/\R/u', trim((string) hk_opt('office_access')), 2);
+$access_line  = rtrim(trim((string) ($access_lines[0] ?? '')), '。');
+?>
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__info">
@@ -18,6 +23,7 @@ $tel = hk_opt('office_tel');
         <?php echo esc_html(hk_opt('office_address')); ?><br>
         TEL <a href="<?php echo esc_url(hk_tel_href($tel)); ?>"><?php echo esc_html($tel); ?></a>
         <?php if (hk_opt('office_fax')) : ?> ／ FAX <?php echo esc_html(hk_opt('office_fax')); ?><?php endif; ?><br>
+        <?php if ($access_line !== '') : ?><?php echo esc_html($access_line); ?><br><?php endif; ?>
         <?php echo nl2br(esc_html(hk_opt('office_hours'))); ?>
       </address>
       <p class="site-footer__reg">

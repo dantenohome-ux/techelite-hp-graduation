@@ -52,6 +52,7 @@ $schema = [
     </div>
   </section>
   <script type="application/ld+json"><?php echo wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+  <?php hk_part('page-extra'); ?>
 </article>
 <?php endwhile; ?>
 <?php

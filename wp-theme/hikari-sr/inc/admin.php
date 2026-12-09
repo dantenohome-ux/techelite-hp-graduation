@@ -91,3 +91,10 @@ function hk_cleanup_dashboard() {
     remove_meta_box('dashboard_quick_press', 'dashboard', 'side');
 }
 add_action('wp_dashboard_setup', 'hk_cleanup_dashboard');
+
+/**
+ * 固定ページにも「抜粋」を使う。ページの説明（description）を、ACF が無い環境でも管理画面から入れられるようにする。
+ */
+add_action('init', function () {
+    add_post_type_support('page', 'excerpt');
+});

@@ -14,6 +14,9 @@ if (!defined('ABSPATH')) {
  * WordPress 標準は「ページ名 ｜ 事務所名」と空白が入るため、1つの文字列にまとめる。
  */
 add_filter('document_title_parts', function ($parts) {
+    if (is_404()) {
+        $parts['title'] = 'ページが見つかりません'; // 画面の見出しと同じ表記にそろえる
+    }
     if (!empty($parts['site']) && !empty($parts['title']) && $parts['title'] !== $parts['site']) {
         $parts['title'] .= '｜' . $parts['site'];
         unset($parts['site']);
@@ -22,14 +25,15 @@ add_filter('document_title_parts', function ($parts) {
 });
 
 /**
- * 固定ページは、ACF の seo_title があればそれを使う（「◯◯｜事務所名」）。
- * 未入力なら WordPress 標準（ページ名｜事務所名）。
+ * 固定ページは、ACF の seo_title があればそれを使う（「◯◯｜事務所名」。トップだけは入力した文字のまま）。
+ * 未入力なら WordPress 標準（ページ名｜事務所名。トップは事務所名のみ）。
  */
 add_filter('pre_get_document_title', function ($title) {
-    if (is_page() && !is_front_page()) {
+    if (is_page()) {
         $custom = trim((string) hk_field('seo_title', get_queried_object_id()));
         if ($custom !== '') {
-            return $custom . '｜' . hk_opt('office_name');
+            // トップは、入力した文字をそのままタイトルにする（トップのタイトルが事務所名だけにならないように）
+            return is_front_page() ? $custom : $custom . '｜' . hk_opt('office_name');
         }
     }
     return $title;
@@ -102,13 +106,13 @@ add_filter('wp_robots', function ($robots) {
 function hk_seo_head() {
     $desc = hk_seo_description();
     $site = hk_opt('office_name');
-    $url  = is_singular() ? get_permalink() : (is_front_page() ? home_url('/') : '');
+    $url  = is_singular() ? get_permalink() : home_url(add_query_arg([]));
     if ($desc !== '') {
         echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
     }
     echo '<meta property="og:locale" content="ja_JP">' . "\n";
     echo '<meta property="og:site_name" content="' . esc_attr($site) . '">' . "\n";
-    echo '<meta property="og:type" content="' . (is_front_page() ? 'website' : 'article') . '">' . "\n";
+    echo '<meta property="og:type" content="' . (is_singular(['post', 'news']) ? 'article' : 'website') . '">' . "\n";
     echo '<meta property="og:title" content="' . esc_attr(wp_get_document_title()) . '">' . "\n";
     if ($desc !== '') {
         echo '<meta property="og:description" content="' . esc_attr($desc) . '">' . "\n";
@@ -153,3 +157,25 @@ add_action('parse_request', function ($wp) {
         $wp->query_vars['error'] = '404';
     }
 });
+
+/**
+ * XML サイトマップ（WordPress 標準）から、検索結果に出さないページを外す。
+ * ・お問い合わせの確認・完了ページ（noindex のため）
+ * ・投稿者のページ（コラム一覧へ移動するため）
+ */
+add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
+    if ($post_type === 'page') {
+        $exclude = [];
+        foreach (['contact/confirm', 'contact/thanks'] as $path) {
+            $page = get_page_by_path($path);
+            if ($page) {
+                $exclude[] = $page->ID;
+            }
+        }
+        $args['post__not_in'] = array_merge($args['post__not_in'] ?? [], $exclude);
+    }
+    return $args;
+}, 10, 2);
+add_filter('wp_sitemaps_add_provider', function ($provider, $name) {
+    return $name === 'users' ? false : $provider;
+}, 10, 2);

@@ -8,7 +8,7 @@
             "name": "seo_title",
             "aria-label": "",
             "type": "text",
-            "instructions": "30字前後。未入力の場合は「ページ名｜事務所名」が自動で入ります。",
+            "instructions": "30字前後。末尾に「｜事務所名」が自動で付くので、事務所名は入力しないでください。未入力の場合は「ページ名｜事務所名」になります。（トップページだけは、入力した文字がそのままタイトルになります）",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
