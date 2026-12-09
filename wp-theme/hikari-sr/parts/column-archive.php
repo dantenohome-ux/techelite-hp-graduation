@@ -13,12 +13,6 @@ $categories = get_categories(['hide_empty' => false, 'orderby' => 'term_id']);
 usort($categories, function ($a, $b) {
     return ($a->slug === 'other') <=> ($b->slug === 'other');
 });
-$pagination = paginate_links([
-    'type'      => 'array',
-    'mid_size'  => 1,
-    'prev_text' => '<span aria-hidden="true">‹</span><span class="screen-reader-text">前のページ</span>',
-    'next_text' => '<span aria-hidden="true">›</span><span class="screen-reader-text">次のページ</span>',
-]);
 ?>
 <header class="page-head">
   <div class="container">
@@ -44,15 +38,7 @@ $pagination = paginate_links([
           <?php hk_part('column-card'); ?>
         <?php endwhile; ?>
       </ul>
-      <?php if ($pagination) : ?>
-        <nav class="pagination" aria-label="ページ送り">
-          <ul class="pagination__list">
-            <?php foreach ($pagination as $link) : ?>
-              <li><?php echo wp_kses_post($link); ?></li>
-            <?php endforeach; ?>
-          </ul>
-        </nav>
-      <?php endif; ?>
+      <?php hk_part('pagination'); ?>
     <?php else : ?>
       <p class="column-empty">このカテゴリの記事は、まだありません。</p>
     <?php endif; ?>

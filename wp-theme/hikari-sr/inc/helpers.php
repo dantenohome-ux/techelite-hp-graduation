@@ -214,3 +214,10 @@ function hk_column_url() {
     $id = (int) get_option('page_for_posts');
     return $id ? get_permalink($id) : home_url('/column/');
 }
+
+/**
+ * お知らせの一覧ページのURL。
+ */
+function hk_news_url() {
+    return get_post_type_archive_link('news') ?: home_url('/news/');
+}
