@@ -6,7 +6,9 @@
   "steps": [
     { "step": "login", "username": "admin", "password": "password" },
     { "step": "setSiteLanguage", "language": "ja" },
-    { "step": "setSiteOptions", "options": { "blogname": "ひかり社会保険労務士事務所", "permalink_structure": "/column/%postname%/" } },
+    { "step": "setSiteOptions", "options": { "blogname": "ひかり社会保険労務士事務所", "permalink_structure": "/column/%postname%/", "timezone_string": "Asia/Tokyo" } },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "mw-wp-form" }, "options": { "activate": true } },
+    { "step": "runPHP", "code": "<?php\nrequire '/wordpress/wp-load.php';\n$dir = WP_CONTENT_DIR . '/mu-plugins';\nif (!is_dir($dir)) { mkdir($dir, 0777, true); }\nfile_put_contents($dir . '/hk-dev-mail.php', <<<'EOT'\n<?php\n// 開発環境（Playground）にはメール送信機能がないため、送信せずにログへ書き出す（動作確認用。/wp-content/uploads/mail.log で読める）\nadd_filter('pre_wp_mail', function ($r, $a) {\n    $log = '=== ' . gmdate('c') . \" ===\nTo: \" . implode(',', (array) $a['to']) . \"\nSubject: \" . $a['subject'] . \"\n\" . $a['message'] . \"\n\n\";\n    wp_mkdir_p(WP_CONTENT_DIR . '/uploads');\n    file_put_contents(WP_CONTENT_DIR . '/uploads/mail.log', $log, FILE_APPEND);\n    return true;\n}, 10, 2);\nEOT\n);\n" },
     { "step": "activateTheme", "themeFolderName": "hikari-sr" },
     {
       "step": "runPHP",

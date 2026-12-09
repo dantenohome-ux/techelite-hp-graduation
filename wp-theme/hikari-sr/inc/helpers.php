@@ -184,13 +184,8 @@ function hk_show_cta_band() {
     if (is_page('privacy') || is_404()) {
         return false;
     }
-    if (is_page()) {
-        $ancestors = get_post_ancestors(get_the_ID());
-        $root_id   = $ancestors ? end($ancestors) : get_the_ID();
-        $slug      = get_post_field('post_name', $root_id);
-        if ($slug === 'contact') {
-            return false;
-        }
+    if (function_exists('hk_is_contact_page') && hk_is_contact_page()) {
+        return false;
     }
     return true;
 }
