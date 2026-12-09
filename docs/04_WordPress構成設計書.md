@@ -238,13 +238,13 @@ register_taxonomy('news_cat', 'news', [
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
 | `parts/` | 共通：`breadcrumb` ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
-| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示。メニュー整理は Phase 7） |
 
 ## 8. ナビゲーション
 
 | ロケーション | 項目 | 備考 |
 |---|---|---|
-| グローバルナビ（`global`） | 事務所案内／サービス紹介／お客様の声／よくあるご質問／お知らせ／コラム／お問い合わせ（CTAクラス付与） | カスタムメニューで管理。SPはハンバーガー |
+| グローバルナビ（`global`） | 事務所案内／サービス紹介／お客様の声／よくあるご質問／お知らせ／コラム／お問い合わせ（CTAクラス付与） | カスタムメニューで管理。SPはハンバーガー。表示中のページの項目に `current-menu-item` と `aria-current="page"` を付ける（コラム詳細・お知らせ詳細・お問い合わせの確認／完了は、それぞれ「コラム」「お知らせ」「お問い合わせ」が現在地） |
 | フッターナビ（`footer`） | 上記＋プライバシーポリシー | |
 | 固定CTA（SP） | お問い合わせ／電話（`tel:`） | `parts/cta-contact` と別に、画面下固定の要素として出力 |
 | パンくず | トップ＞階層 | 自前実装（プラグイン不使用）。構造化データ（BreadcrumbList）を出力 |
@@ -294,7 +294,12 @@ register_taxonomy('news_cat', 'news', [
 | 所長 | 管理者 | お知らせ・固定ページ・サイト共通情報・コラムの更新（`news` の権限は管理者に付与） |
 | 有資格スタッフ | 投稿者（Author） | 自分のコラムの作成・公開（お知らせ・固定ページ・サイト共通情報・設定は不可） |
 
-所長の管理者アカウントでも、不要なメニュー（外観・ツール・プラグイン・ACFの設定等）は管理画面から非表示にして誤操作を防ぐ。
+所長の管理者アカウントでも、不要なメニュー（コメント・外観・プラグイン・ツール・設定・MW WP Form・ACFの設定）は管理画面から非表示にして誤操作を防ぐ（`inc/admin.php`）。
+
+- 非表示にするのは表示だけで、権限は変えない。制作側は URL で直接開ける。
+- 制作側かどうかは、ログイン名で判定する（既定は `admin`。`wp-config.php` の `HK_DEVELOPERS` で変更できる）。**本番では、制作側のログイン名を必ず設定する。**
+- 問い合わせデータ（MW WP Form の保存データ）は、所長が見られるよう「お問い合わせデータ」として独立したメニューにする。
+- ダッシュボードの「WordPress ニュース」「クイックドラフト」「ようこそ」は外す。
 
 ## 11. プラグイン構成
 
@@ -312,9 +317,14 @@ register_taxonomy('news_cat', 'news', [
 ## 12. SEO・表示
 
 - title／description は固定ページごとに入力欄（ACF §6.3 の `seo_title`／`seo_description`）を用意。未入力時は自動生成。
-- OGP 画像は共通のものを1枚。
+  - title の形式は「ページ名｜事務所名」（区切りは全角の縦線、前後に空白なし）。
+  - description は、未入力なら本文（または抜粋）の冒頭110字。コラム一覧・お知らせ一覧・お問い合わせは固定の文章。
+- OGP 画像は共通のものを1枚（`assets/img/ogp.png`、1200×630。公開前に事務所のロゴ・写真入りへ差し替え）。
+- 確認画面・完了画面・404・検索結果は `noindex` とする。
+- 存在しない URL は、トップへ転送せず 404 を返す（固定ページの URL 規則が個別に作られる設定では、規則に合わない URL がトップ扱いになるため、`parse_request` で 404 にする）。
+- XML サイトマップは WordPress 標準（`/wp-sitemap.xml`）を使う。
 - 画像は WebP 変換、遅延読み込み。
-- 構造化データ：LocalBusiness（事務所情報）、BreadcrumbList。
+- 構造化データ：LocalBusiness（トップのみ、事務所情報）、BreadcrumbList（トップ以外）。
 - 広告表現のルール：「必ず受給」「確実に」等の表現を入力しないよう、ACFの指示文に注意を表示。
 
 ## 13. ドメイン・サーバー・メール
