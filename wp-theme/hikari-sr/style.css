@@ -64,7 +64,12 @@ body {
   color: var(--c-text);
   background: var(--c-bg);
   -webkit-text-size-adjust: 100%;
+  word-break: auto-phrase; /* 日本語を文節で折り返す（対応ブラウザのみ。非対応でも崩れない） */
 }
+
+/* 1文字だけの行を残さない：本文は pretty、短い見出し・相談内容などは balance */
+p, li, dd, td, summary, address { text-wrap: pretty; }
+h1, h2, h3, h4, .section-head__lead, .flow__name, .case__issue, .news-row__title, .news-item__title, .column-card__title { text-wrap: balance; }
 
 h1, h2, h3, h4 {
   font-family: var(--f-heading);
@@ -344,8 +349,6 @@ a:hover { color: var(--c-accent); }
   flex: 0 0 400px; height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   border-radius: 16px; background: var(--c-sub); color: #fff; font-size: var(--fs-m); text-align: center;
 }
-.hero__photo-label { margin: 0; line-height: 1.7; }
-.hero__photo-name { margin: 0; font-weight: 700; line-height: 1.5; }
 
 .stats { padding: 56px 0 48px; background: #fff; }
 .stats__row { display: flex; margin: 0 0 20px; padding: 0; list-style: none; }
@@ -425,8 +428,9 @@ a:hover { color: var(--c-accent); }
 .page-head__lead { margin: 12px 0 0; font-size: var(--fs-l); line-height: 1.8; color: var(--c-text-sub); }
 .greeting--top { align-items: flex-start; }
 .greeting--top .greeting__photo { flex-basis: 400px; height: 480px; }
-.greeting__photo--img { overflow: hidden; }
-.greeting__photo--img img { width: 100%; height: 100%; object-fit: cover; }
+/* 所長の写真（トップ・ごあいさつ・事務所案内で共通）。顔が切れないよう、上寄りを基準に切り抜く */
+.boss-photo { overflow: hidden; background: var(--c-sub-light); }
+.boss-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .greeting--top .greeting__copy { gap: 16px; }
 .about__name { margin: 0; font-size: var(--fs-h2); line-height: 1.4; }
 .about__role { margin: 0; font-size: var(--fs-m); line-height: 1.6; color: var(--c-text-sub); }
@@ -517,7 +521,7 @@ a:hover { color: var(--c-accent); }
 .faq__mark { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-main); color: #fff; font-family: var(--f-heading); font-size: var(--fs-m); font-weight: 700; }
 .faq__mark--a { background: var(--c-sub-light); color: var(--c-accent-dark); }
 .faq__a { display: flex; align-items: flex-start; gap: 16px; padding: 0 32px 26px; }
-.faq__a-text { flex: 1 1 0; min-width: 0; font-size: var(--fs-m); line-height: 1.8; }
+.faq__a-text { flex: 1 1 0; min-width: 0; max-width: 46em; font-size: var(--fs-m); line-height: 1.8; } /* 1行が長くなりすぎないよう、約46字までにする */
 .faq__a-text > * { margin: 0; }
 .faq__a-text > * + * { margin-top: 0.8em; }
 

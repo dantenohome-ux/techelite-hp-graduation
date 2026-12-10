@@ -62,9 +62,9 @@ function hk_defaults() {
 
         // グループD：助成金の事例（ACF リピーター cases、最大3行。会社名は載せない）
         'cases' => [
-            ['case_industry' => '製造業', 'case_size' => '従業員28名', 'case_type' => '正社員化の助成金', 'case_issue' => '有期契約の社員を、正社員にしたい', 'case_result' => '雇用形態の見直しを整理し、要件を確認のうえ申請。支給が決定しました。'],
+            ['case_industry' => '製造業', 'case_size' => '従業員28名', 'case_type' => '正社員化の助成金', 'case_issue' => '契約社員を正社員にしたい', 'case_result' => '雇用形態の見直しを整理し、要件を確認のうえ申請。支給が決定しました。'],
             ['case_industry' => '運送業', 'case_size' => '従業員35名', 'case_type' => '働き方改善の助成金', 'case_issue' => '労働時間の改善に取り組みたい', 'case_result' => '現状の勤務体制を確認し、取り組みに合う助成金を提案。申請を経て支給が決定しました。'],
-            ['case_industry' => '介護事業', 'case_size' => '従業員18名', 'case_type' => '人材確保・定着の助成金', 'case_issue' => '人材の定着に使える制度を知りたい', 'case_result' => '複数の制度から、会社の状況に合うものを選定。申請から受給まで対応しました。'],
+            ['case_industry' => '介護事業', 'case_size' => '従業員18名', 'case_type' => '人材確保・定着の助成金', 'case_issue' => '定着に使える制度を知りたい', 'case_result' => '複数の制度から、会社の状況に合うものを選定。申請から受給まで対応しました。'],
         ],
 
         // お客様の声（固定ページ voice の ACF リピーター voices、最大3行。TOPには先頭2件）

@@ -15,7 +15,6 @@ $boss_name = hk_field('boss_name', $page_id, $defaults['boss_name']);
 // 「所長　社会保険労務士　丸山 浩之」→ 氏名と肩書きに分ける（氏名は末尾）
 $name_parts = preg_split('/　+/u', trim($boss_name));
 $name_only  = end($name_parts);
-$boss_photo = hk_field('boss_photo', $page_id, '');
 $career     = hk_field('boss_career', $page_id, $defaults['boss_career']);
 $message    = hk_field('boss_message', $page_id, $defaults['boss_message']);
 $staff      = hk_rows('staff', $page_id, $defaults['staff']);
@@ -60,15 +59,10 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
 
   <section class="section section--lg" aria-labelledby="boss-title">
     <div class="container greeting greeting--top">
-      <?php if ($boss_photo) : ?>
-        <div class="greeting__photo greeting__photo--img">
-          <?php echo wp_get_attachment_image(is_array($boss_photo) ? $boss_photo['ID'] : $boss_photo, 'large'); ?>
-        </div>
-      <?php else : ?>
-        <div class="greeting__photo about__photo" role="img" aria-label="所長 プロフィール写真（準備中）">
-          <p>所長 プロフィール写真</p>
-        </div>
-      <?php endif; ?>
+      <?php /* 所長写真：トップ・ごあいさつ・事務所案内で同じ1枚（hk_boss_photo。ACF の boss_photo を優先） */ ?>
+      <div class="greeting__photo boss-photo">
+        <?php echo hk_boss_photo(); // 属性は関数内で esc 済み ?>
+      </div>
       <div class="greeting__copy">
         <p class="section-head__en">DIRECTOR</p>
         <h2 id="boss-title" class="about__name"><?php echo esc_html($name_only); ?></h2>

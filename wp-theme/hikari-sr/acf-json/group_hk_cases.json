@@ -93,7 +93,7 @@
                     "name": "case_issue",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "例：有期契約の社員を、正社員にしたい",
+                    "instructions": "例：契約社員を正社員にしたい",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
