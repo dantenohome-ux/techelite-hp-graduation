@@ -240,7 +240,7 @@ register_taxonomy('news_cat', 'news', [
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
 | `parts/` | 共通：`breadcrumb` ／ `page-extra`（固定ページの本文＝補足） ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
-| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices`等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示、不要メニューの非表示、ダッシュボードの整理）／ `phrase-guard.php`（日本語の折り返し対策。登録した語句を `<span class="nb">` で囲み、Safari・Firefox でも語の途中で行が切れないようにする） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices`／`hk_text`（入力された改行を反映し、全角の「｜」＝スマホ等の幅の狭い画面だけの改行、「¦」＝PCだけの改行に変換する）等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示、不要メニューの非表示、ダッシュボードの整理）／ `phrase-guard.php`（日本語の折り返し対策。登録した語句を `<span class="nb">` で囲み、Safari・Firefox でも語の途中で行が切れないようにする） |
 
 ## 8. ナビゲーション
 
