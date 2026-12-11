@@ -316,3 +316,14 @@ function hk_contact_enqueue() {
     }
 }
 add_action('wp_enqueue_scripts', 'hk_contact_enqueue');
+
+/**
+ * MW WP Form は <form action=""> を出力するが、HTML としては action の値が空だと不正になる。
+ * 属性ごと外す（外すと、いま表示しているURLへ送信される。動作は同じ）。
+ */
+add_filter('the_content', function ($content) {
+    if (hk_is_contact_page() && strpos($content, ' action=""') !== false) {
+        $content = str_replace(' action=""', '', $content);
+    }
+    return $content;
+}, 20);

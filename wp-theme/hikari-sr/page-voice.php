@@ -41,6 +41,7 @@ $voices = array_slice(hk_rows('voices', get_queried_object_id(), hk_defaults()['
       </ul>
     </div>
   </section>
+  <?php hk_part('page-extra'); ?>
 </article>
 <?php endwhile; ?>
 <?php

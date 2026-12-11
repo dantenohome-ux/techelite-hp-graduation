@@ -152,6 +152,7 @@ $price_rows = [
       <p class="price-note">従業員数や内容により変わりますので、まずはお気軽にご相談ください。</p>
     </div>
   </section>
+  <?php hk_part('page-extra'); ?>
 </article>
 <?php endwhile; ?>
 <?php

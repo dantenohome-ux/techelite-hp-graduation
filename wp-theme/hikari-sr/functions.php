@@ -14,6 +14,7 @@ require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/acf-options.php';
 require_once get_template_directory() . '/inc/contact-form.php';
+require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/admin.php';
 
 /**
@@ -31,6 +32,16 @@ function hk_setup() {
     ]);
 }
 add_action('after_setup_theme', 'hk_setup');
+
+/**
+ * 画像は WebP に変換（設計書 §12）。アップロードした JPEG・PNG の各サイズを WebP で作る。
+ * 元の画像はそのまま残る。サーバーが WebP に対応していないときは、元の形式のまま。
+ */
+add_filter('image_editor_output_format', function ($formats) {
+    $formats['image/jpeg'] = 'image/webp';
+    $formats['image/png']  = 'image/webp';
+    return $formats;
+});
 
 /**
  * CSS・JS の読み込み（wp_enqueue）

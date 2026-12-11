@@ -1,7 +1,7 @@
 <?php
 /**
  * 事務所案内（固定ページ slug: about）
- * 所長・スタッフ・事務所情報は ACF（未導入時は既定値）。本文エディタは使わない。
+ * 所長・スタッフ・事務所情報は ACF（未導入時は既定値）。本文エディタの内容は、末尾に「補足」として表示する（parts/page-extra.php）。
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -152,6 +152,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
       </div>
     </div>
   </section>
+  <?php hk_part('page-extra'); ?>
 </article>
 <?php endwhile; ?>
 <?php
