@@ -15,15 +15,15 @@ $boss_name  = hk_field('boss_name', $about_id, $defaults['boss_name']);
 ?>
 <section class="section section--lg" aria-labelledby="greeting-title">
   <div class="container greeting">
-    <?php /* 所長写真：素材が届くまで枠で表示（差し替えは Phase 7） */ ?>
-    <div class="greeting__photo" role="img" aria-label="所長 プロフィール写真（準備中）">
-      <p>所長 プロフィール写真</p>
+    <?php /* 所長写真：トップ・ごあいさつ・事務所案内で同じ1枚（hk_boss_photo） */ ?>
+    <div class="greeting__photo boss-photo">
+      <?php echo hk_boss_photo(); // 属性は関数内で esc 済み ?>
     </div>
     <div class="greeting__copy">
       <p class="section-head__en">MESSAGE</p>
       <h2 id="greeting-title" class="section-head__title">所長のごあいさつ</h2>
       <p class="greeting__lead">「<?php echo esc_html($message); ?>」</p>
-      <p class="greeting__body"><?php echo nl2br(esc_html($greeting)); ?></p>
+      <p class="greeting__body"><?php echo hk_text($greeting, 'sp'); ?></p>
       <p class="greeting__name"><?php echo esc_html($boss_name); ?></p>
       <a class="btn btn--outline btn--lg" href="<?php echo esc_url(home_url('/about/')); ?>">事務所案内を見る</a>
     </div>

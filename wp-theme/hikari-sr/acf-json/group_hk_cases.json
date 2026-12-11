@@ -93,7 +93,7 @@
                     "name": "case_issue",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "例：有期契約の社員を、正社員にしたい",
+                    "instructions": "例：契約社員を正社員にしたい",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -114,7 +114,7 @@
                     "name": "case_result",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "80字前後。「必ず受給」「確実に」などの表現は入力しないでください。",
+                    "instructions": "80字前後。「必ず受給」「確実に」などの表現は入力しないでください。　幅の狭い画面（スマホなど）だけで改行したい位置には、全角の「｜」を入れます。",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {

@@ -16,7 +16,7 @@ $reasons  = hk_rows('reasons', get_queried_object_id(), $defaults['reasons']);
         <li class="card reason">
           <span class="badge"><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
           <h3 class="reason__title"><?php echo esc_html($row['reason_title'] ?? ''); ?></h3>
-          <p class="reason__body"><?php echo esc_html($row['reason_body'] ?? ''); ?></p>
+          <p class="reason__body"><?php echo hk_text($row['reason_body'] ?? '', 'narrow'); ?></p>
         </li>
       <?php endforeach; ?>
     </ol>

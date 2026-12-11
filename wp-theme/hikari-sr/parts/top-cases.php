@@ -24,7 +24,7 @@ $cases = array_slice((array) hk_opt('cases'), 0, 3);
           <p class="case__label">ご相談内容</p>
           <p class="case__issue"><?php echo esc_html($row['case_issue'] ?? ''); ?></p>
           <p class="case__label">結果</p>
-          <p class="case__result"><?php echo esc_html($row['case_result'] ?? ''); ?></p>
+          <p class="case__result"><?php echo hk_text($row['case_result'] ?? '', 'narrow'); ?></p>
         </li>
       <?php endforeach; ?>
     </ul>
