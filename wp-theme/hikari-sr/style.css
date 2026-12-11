@@ -64,12 +64,77 @@ body {
   color: var(--c-text);
   background: var(--c-bg);
   -webkit-text-size-adjust: 100%;
-  word-break: auto-phrase; /* 日本語を文節で折り返す（対応ブラウザのみ。非対応でも崩れない） */
+  /* 折り返しは、下の「折り返しの方針」で、固定と編集できる部分に分けている */
 }
+
+/* 画面幅によって効く改行（hk_text の「｜」）。.br-n＝PC・スマホ（タブレット768〜900pxは除く）、.br-sp＝スマホのみ、.br-pc＝PC（901px以上）のみ */
+.br-n, .br-sp, .br-pc { display: none; }
+@media (min-width: 901px), (max-width: 767px) { .br-n { display: inline; } }
+@media (min-width: 901px) { .br-pc { display: inline; } }
+@media (max-width: 767px) { .br-sp { display: inline; } }
+
+/* 折り返しの方針
+ * 固定（テンプレートに直書きの文）：幅に収まる文はそのまま、超える文は幅いっぱいで折り返す。
+ * 編集できる部分（管理画面から入力した文章。下の一覧）：文節での自動折り返し。改行は入力されたまま。
+ * 編集できる部分を増やしたときは、下の2つの一覧にクラスを足す。
+ * .nb は inc/phrase-guard.php が語句を囲むクラス。編集できる部分では語の途中で切らない。 */
+body { word-break: normal; }
+.nb { white-space: normal; }
+.entry-content,
+.entry__body,
+.reason__title,
+.reason__body,
+.case__issue,
+.case__result,
+.voice__body,
+.voice__meta,
+.voice-item__body,
+.voice-item__note,
+.greeting__lead,
+.greeting__body,
+.greeting__name,
+.hero__title,
+.hero__sub,
+.worry__text,
+.faq__q-text,
+.faq__a-text,
+.staff__name,
+.staff__license,
+.staff__comment,
+.news-row__title,
+.news-item__title,
+.column-card__title,
+.site-footer__address { word-break: auto-phrase; }
+.entry-content .nb,
+.entry__body .nb,
+.reason__title .nb,
+.reason__body .nb,
+.case__issue .nb,
+.case__result .nb,
+.voice__body .nb,
+.voice__meta .nb,
+.voice-item__body .nb,
+.voice-item__note .nb,
+.greeting__lead .nb,
+.greeting__body .nb,
+.greeting__name .nb,
+.hero__title .nb,
+.hero__sub .nb,
+.worry__text .nb,
+.faq__q-text .nb,
+.faq__a-text .nb,
+.staff__name .nb,
+.staff__license .nb,
+.staff__comment .nb,
+.news-row__title .nb,
+.news-item__title .nb,
+.column-card__title .nb,
+.site-footer__address .nb { white-space: nowrap; }
 
 /* 1文字だけの行を残さない：本文は pretty、短い見出し・相談内容などは balance */
 p, li, dd, td, summary, address { text-wrap: pretty; }
-h1, h2, h3, h4, .section-head__lead, .flow__name, .case__issue, .news-row__title, .news-item__title, .column-card__title { text-wrap: balance; }
+h1, h2, h3, h4, .section-head__lead, .flow__name { text-wrap: pretty; } /* 固定の見出しは、バランスさせず幅いっぱいに折り返す */
+.case__issue, .news-row__title, .news-item__title, .column-card__title { text-wrap: balance; }
 
 h1, h2, h3, h4 {
   font-family: var(--f-heading);

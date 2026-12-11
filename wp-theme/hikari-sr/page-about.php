@@ -33,7 +33,7 @@ $career_rows = [
 ];
 $features = [
     ['title' => '担当が変わらない', 'body' => '所長が最後まで対応します。そのたびに事情を説明し直す必要はありません。'],
-    ['title' => 'スポットのご相談も可', 'body' => '顧問契約でなくても、ご相談いただけます。まずはお気軽にご連絡ください。'],
+    ['title' => 'スポットのご相談も可', 'body' => "顧問契約でなくても、ご相談いただけます。\nまずはお気軽にご連絡ください。"],
     ['title' => 'オンラインで全国に対応', 'body' => '事務所から車で1時間ほどの地域は訪問も可能です。それ以外は、オンラインで全国に対応します。'],
 ];
 $office_rows = [
@@ -107,7 +107,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
           <li class="card reason reason--tint">
             <span class="badge"><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
             <h3 class="reason__title"><?php echo esc_html($f['title']); ?></h3>
-            <p class="reason__body"><?php echo esc_html($f['body']); ?></p>
+            <p class="reason__body"><?php echo hk_text($f['body'], 'narrow'); ?></p>
           </li>
         <?php endforeach; ?>
       </ol>

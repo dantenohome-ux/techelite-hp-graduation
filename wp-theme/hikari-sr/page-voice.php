@@ -32,7 +32,7 @@ $voices = array_slice(hk_rows('voices', get_queried_object_id(), hk_defaults()['
                 <span class="tag-outline">ご相談内容：<?php echo esc_html($row['voice_topic']); ?></span>
               <?php endif; ?>
             </p>
-            <p class="voice-item__body">「<?php echo esc_html($row['voice_body'] ?? ''); ?>」</p>
+            <p class="voice-item__body">「<?php echo hk_text($row['voice_body'] ?? '', 'none'); ?>」</p>
             <?php if (!empty($row['voice_note'])) : ?>
               <p class="voice-item__note"><?php echo esc_html($row['voice_note']); ?></p>
             <?php endif; ?>
