@@ -15,7 +15,7 @@ $voices     = array_slice(hk_rows('voices', $voice_page ? $voice_page->ID : 0, $
     <ul class="grid-2 voices">
       <?php foreach ($voices as $row) : ?>
         <li class="card voice">
-          <p class="voice__body">「<?php echo esc_html($row['voice_body'] ?? ''); ?>」</p>
+          <p class="voice__body">「<?php echo hk_text($row['voice_body'] ?? '', 'sp'); ?>」</p>
           <p class="voice__meta"><?php echo esc_html(($row['voice_industry'] ?? '') . ' ／ ' . ($row['voice_size'] ?? '')); ?></p>
         </li>
       <?php endforeach; ?>

@@ -24,10 +24,9 @@ $hours   = implode(' ／ ', array_filter(array_map('trim', explode("\n", hk_opt(
       </div>
       <p class="hero__hours"><?php echo esc_html($hours); ?></p>
     </div>
-    <?php /* 所長写真：素材が届くまで枠で表示（差し替えは Phase 7） */ ?>
-    <div class="hero__photo" role="img" aria-label="所長 プロフィール写真（準備中）">
-      <p class="hero__photo-label">所長 プロフィール写真</p>
-      <p class="hero__photo-name">丸山 浩之（社会保険労務士）</p>
+    <?php /* 所長写真：トップ・ごあいさつ・事務所案内で同じ1枚（hk_boss_photo） */ ?>
+    <div class="hero__photo boss-photo">
+      <?php echo hk_boss_photo(true); // 属性は関数内で esc 済み ?>
     </div>
   </div>
 </section>

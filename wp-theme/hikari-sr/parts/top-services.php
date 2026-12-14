@@ -12,19 +12,19 @@ $services = [
     [
         'title'  => '顧問契約（労務顧問）',
         'price'  => $prices['advisor'],
-        'text'   => '日々の労務の相談から法改正への対応まで。' . ($advisor_note ? $advisor_note . '。' : '') . 'スポットのご相談も承ります。',
+        'text'   => "日々の労務のご相談から｜法改正への対応まで。\n" . ($advisor_note ? $advisor_note . "。\n" : '') . 'スポットのご相談も承ります。',
         'anchor' => 'advisor',
     ],
     [
         'title'  => '助成金の申請',
         'price'  => $prices['subsidy'],
-        'text'   => '使える助成金の確認から申請、受給まで。成功報酬は、実際に受け取った額に対する割合です。',
+        'text'   => "使える助成金の確認から申請、受給まで。\n成功報酬は実際に｜受け取った額に対する割合です。",
         'anchor' => 'subsidy',
     ],
     [
         'title'  => '就業規則の作成',
         'price'  => $prices['rules'],
-        'text'   => '会社の実情に合わせた作成・見直し。従業員が増えたタイミングでの整備をお手伝いします。',
+        'text'   => "会社の実情に合わせた作成・見直し。\n従業員が増えたタイミングでの｜整備をお手伝いします。",
         'anchor' => 'rules',
     ],
 ];
@@ -45,7 +45,7 @@ $services = [
           <span class="badge"><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
           <h3 class="service-card__title"><?php echo esc_html($svc['title']); ?></h3>
           <p class="service-card__price"><?php echo esc_html($svc['price']); ?></p>
-          <p class="service-card__text"><?php echo esc_html($svc['text']); ?></p>
+          <p class="service-card__text"><?php echo hk_text($svc['text'], 'narrow'); ?></p>
           <a class="service-card__link" href="<?php echo esc_url(home_url('/service/#' . $svc['anchor'])); ?>">詳しく見る →</a>
         </li>
       <?php endforeach; ?>

@@ -90,6 +90,33 @@ function hk_tel_href($tel) {
 }
 
 /**
+ * 所長の写真（<img>）。トップのメイン画像・ごあいさつ・事務所案内で同じ1枚を使う。
+ * 事務所案内の ACF「所長の写真」（boss_photo）に画像が入っていればそれを優先し、
+ * 無ければテーマ内の仮写真（assets/img/boss.webp）を出す。
+ * 仮写真：Pexels（RDNE Stock project）、Pexels ライセンス。本番では ACF から差し替える。
+ *
+ * @param bool $priority true のとき、先頭表示用に遅延読み込みを外す（トップのメイン画像用）
+ */
+function hk_boss_photo($priority = false) {
+    $about    = get_page_by_path('about');
+    $photo    = $about ? hk_field('boss_photo', $about->ID, '') : '';
+    $alt      = '所長 丸山 浩之（社会保険労務士）';
+    $img_attr = ['alt' => $alt, 'class' => 'boss-photo__img'];
+    $img_attr += $priority ? ['loading' => 'eager', 'fetchpriority' => 'high'] : ['loading' => 'lazy'];
+    if ($photo) {
+        $html = wp_get_attachment_image(is_array($photo) ? $photo['ID'] : $photo, 'large', false, $img_attr);
+        if ($html) {
+            return $html;
+        }
+    }
+    $attrs = '';
+    foreach ($img_attr + ['width' => 800, 'height' => 964, 'decoding' => 'async'] as $k => $v) {
+        $attrs .= ' ' . $k . '="' . esc_attr($v) . '"';
+    }
+    return '<img src="' . esc_url(get_template_directory_uri() . '/assets/img/boss.webp') . '"' . $attrs . '>';
+}
+
+/**
  * お問い合わせページのURL。
  */
 function hk_contact_url() {
@@ -261,4 +288,20 @@ function hk_column_url() {
  */
 function hk_news_url() {
     return get_post_type_archive_link('news') ?: home_url('/news/');
+}
+
+/**
+ * 文章を出力用に整える（エスケープ済みHTMLを返す）。
+ * - 入力された改行は、そのまま <br> にする。
+ * - 全角の縦線「｜」は、画面幅によって効く改行にする（$mode で決まる）。
+ *     'narrow'：カードの幅が狭い画面（PC・スマホ。タブレットは除く）で改行
+ *     'sp'    ：スマホ（767px 以下）だけで改行
+ *     'none'  ：「｜」を取り除く（改行しない）
+ * - 「¦」（破線の縦線）は、PC（901px 以上）だけで効く改行にする（'none' では取り除く）。
+ */
+function hk_text($text, $mode = 'narrow') {
+    $html = nl2br(esc_html((string) $text));
+    $br   = $mode === 'sp' ? '<br class="br-sp">' : ($mode === 'narrow' ? '<br class="br-n">' : '');
+    $pc   = $mode === 'none' ? '' : '<br class="br-pc">';
+    return str_replace(['｜', '¦'], [$br, $pc], $html);
 }

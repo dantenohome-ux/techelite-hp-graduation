@@ -91,7 +91,7 @@
                     "name": "reason_body",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "60字前後。「必ず受給」「確実に」などの表現は入力しないでください。",
+                    "instructions": "60字前後。「必ず受給」「確実に」などの表現は入力しないでください。　幅の狭い画面（スマホなど）だけで改行したい位置には、全角の「｜」を入れます。",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -159,7 +159,7 @@
             "name": "top_greeting",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "150字前後。",
+            "instructions": "150字前後。　幅の狭い画面（スマホなど）だけで改行したい位置には、全角の「｜」を入れます。",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {

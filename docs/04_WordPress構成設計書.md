@@ -165,7 +165,7 @@ register_taxonomy('news_cat', 'news', [
 
 | ラベル | 名前 | 型 | 必須 |
 |---|---|---|---|
-| 所長 写真 | `boss_photo` | 画像 | －（素材が届くまで枠で表示するため任意。届いたら登録） |
+| 所長 写真 | `boss_photo` | 画像 | －（任意。未登録の間は、テーマ内の仮写真 `assets/img/boss.webp` を表示。登録すると、トップのメイン画像・ごあいさつ・事務所案内の3か所が同じ写真に差し替わる。表示は `hk_boss_photo()`） |
 | 所長 氏名・資格 | `boss_name` | テキスト | ○ |
 | 所長 経歴 | `boss_career` | テキストエリア | ○ |
 | 所長 ひとこと | `boss_message` | テキスト | ○ |
@@ -240,7 +240,7 @@ register_taxonomy('news_cat', 'news', [
 | `404.php` | 見つからないページ |
 | `header.php` ／ `footer.php` | 共通ヘッダー・フッター（テーマ直下。WordPress の読み込み規則のため） |
 | `parts/` | 共通：`breadcrumb` ／ `page-extra`（固定ページの本文＝補足） ／ `cta-contact`（お問い合わせ帯）／ `section-head`（見出し）／ `stat-block`（実績の数字）<br>コラム：`column-archive`（一覧とカテゴリ別で共通の本体）／ `column-card`（一覧・関連コラム・トップで共通のカード）<br>お知らせ：`news-archive`（一覧と分類別で共通の本体）<br>共通：`pagination`（コラム・お知らせのページ送り）<br>トップ：`top-hero` ／ `top-reasons` ／ `top-worries` ／ `top-services` ／ `top-cases`（サービス紹介の実績と事例でも再利用）／ `top-voices` ／ `top-greeting` ／ `top-news-column`<br>※料金表は専用パーツを作らず、`page-service.php` に直接記述（他ページで使わないため） |
-| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices` 等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示、不要メニューの非表示、ダッシュボードの整理） |
+| `inc/` | `defaults.php`（ACF未入力時の既定値）／ `post-types.php` ／ `acf-options.php` ／ `contact-form.php`＋`contact-form.html`（お問い合わせフォームの設定と本体）／ `helpers.php`（`hk_price`／`hk_service_prices`／`hk_text`（入力された改行を反映し、全角の「｜」＝スマホ等の幅の狭い画面だけの改行、「¦」＝PCだけの改行に変換する）等）／ `seo.php`（title・description・OGP・noindex・構造化データ）／ `admin.php`（投稿→コラムの表示名変更、タグの非表示、不要メニューの非表示、ダッシュボードの整理）／ `phrase-guard.php`（日本語の折り返し対策。登録した語句を `<span class="nb">` で囲み、Safari・Firefox でも語の途中で行が切れないようにする） |
 
 ## 8. ナビゲーション
 
@@ -327,6 +327,7 @@ register_taxonomy('news_cat', 'news', [
 - XML サイトマップは WordPress 標準（`/wp-sitemap.xml`）を使う。確認・完了ページ（noindex）と投稿者のページ（コラム一覧へ移動）は載せない。
 - 画像は WebP 変換（アップロード時に各サイズを WebP で作成。`functions.php`）、遅延読み込み（WordPress 標準の `loading="lazy"`）。
 - 構造化データ：LocalBusiness（トップのみ、事務所情報）、BreadcrumbList（トップ以外）。
+- 長いタイトルの表示：記事タイトルは3点リーダー（…）で省略し、高さをそろえる（`style.css`）。お知らせの行は1行まで、コラムのカードは2行まで（短い場合も2行ぶんの高さを確保）。全文は詳細ページで表示する。カテゴリ名が長い場合も、タグ＋日付を1行に保つ。
 - 広告表現のルール：「必ず受給」「確実に」等の表現を入力しないよう、ACFの指示文に注意を表示。
 
 ## 13. ドメイン・サーバー・メール
