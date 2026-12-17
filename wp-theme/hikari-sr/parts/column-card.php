@@ -22,6 +22,6 @@ $cat  = $cats ? $cats[0] : null;
       <?php if ($cat) : ?><span class="tag"><?php echo esc_html($cat->name); ?></span><?php endif; ?>
       <time datetime="<?php echo esc_attr(get_the_date('Y-m-d')); ?>"><?php echo esc_html(get_the_date('Y.m.d')); ?></time>
     </p>
-    <h3 class="column-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+    <h3 class="column-card__title"><a href="<?php the_permalink(); ?>"><?php echo esc_html(get_the_title()); ?></a></h3>
   </div>
 </li>

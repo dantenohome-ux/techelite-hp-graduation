@@ -40,7 +40,7 @@ if (is_wp_error($terms)) {
           <li class="news-item">
             <time class="news-item__date" datetime="<?php echo esc_attr(get_the_date('Y-m-d')); ?>"><?php echo esc_html(get_the_date('Y.m.d')); ?></time>
             <?php if ($term) : ?><span class="tag"><?php echo esc_html($term->name); ?></span><?php endif; ?>
-            <a class="news-item__title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+            <a class="news-item__title" href="<?php the_permalink(); ?>"><?php echo esc_html(get_the_title()); ?></a>
             <span class="news-item__arrow" aria-hidden="true">›</span>
           </li>
         <?php endwhile; ?>
