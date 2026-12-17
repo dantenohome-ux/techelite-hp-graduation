@@ -380,7 +380,7 @@ a:hover { color: var(--c-accent); }
 .breadcrumb [aria-current] { color: var(--c-text-sub); }
 
 .page-head { padding-block: 48px; background: var(--c-sub-light); }
-.page-head__title { margin: 0; font-size: var(--fs-h2); line-height: 1.4; }
+.page-head__title { margin: 0; font-size: var(--fs-h2); line-height: 1.4; overflow-wrap: anywhere; } /* 空白のない長い英数字のタイトルでも、画面の幅に収める */
 
 .not-found { text-align: center; }
 .not-found .btn { margin: 8px 6px 0; }
