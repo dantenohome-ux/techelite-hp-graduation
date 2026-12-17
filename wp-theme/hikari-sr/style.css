@@ -136,6 +136,27 @@ p, li, dd, td, summary, address { text-wrap: pretty; }
 h1, h2, h3, h4, .section-head__lead, .flow__name { text-wrap: pretty; } /* 固定の見出しは、バランスさせず幅いっぱいに折り返す */
 .case__issue, .news-row__title, .news-item__title, .column-card__title { text-wrap: balance; }
 
+/* 長いタイトルは3点リーダー（…）で省略し、カード・行の高さをそろえる（全文は詳細ページで表示）
+ * お知らせの行：1行まで／コラムのカード：2行まで（短いタイトルでも2行ぶんの高さを確保） */
+.news-row__title, .news-item__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+}
+/* カテゴリ名が長いときも、タグ＋日付を1行に保つ（タグを…で省略） */
+.column-card__meta .tag { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.column-card__meta time { flex: none; white-space: nowrap; }
+.column-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(1.7em * 2);
+}
+
 h1, h2, h3, h4 {
   font-family: var(--f-heading);
   font-weight: 700;
