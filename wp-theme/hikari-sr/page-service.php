@@ -68,7 +68,7 @@ $price_rows = [
 <article <?php post_class('page-article page-service'); ?>>
   <header class="page-head">
     <div class="container">
-      <h1 class="page-head__title"><?php the_title(); ?></h1>
+      <h1 class="page-head__title"><?php echo esc_html(get_the_title()); ?></h1>
       <p class="page-head__lead">顧問契約・助成金の申請・就業規則の作成。会社の状況に合わせて、必要なものからご利用いただけます。</p>
     </div>
   </header>

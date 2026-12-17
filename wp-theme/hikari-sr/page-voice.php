@@ -15,7 +15,7 @@ $voices = array_slice(hk_rows('voices', get_queried_object_id(), hk_defaults()['
 <article <?php post_class('page-article page-voice'); ?>>
   <header class="page-head">
     <div class="container">
-      <h1 class="page-head__title"><?php the_title(); ?></h1>
+      <h1 class="page-head__title"><?php echo esc_html(get_the_title()); ?></h1>
       <p class="page-head__lead">ご利用いただいたお客様からいただいた、ご感想の一部をご紹介します。</p>
     </div>
   </header>

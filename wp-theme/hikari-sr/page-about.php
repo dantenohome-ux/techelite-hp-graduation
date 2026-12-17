@@ -52,7 +52,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
 <article <?php post_class('page-article page-about'); ?>>
   <header class="page-head">
     <div class="container">
-      <h1 class="page-head__title"><?php the_title(); ?></h1>
+      <h1 class="page-head__title"><?php echo esc_html(get_the_title()); ?></h1>
       <p class="page-head__lead">3名の小さな事務所だからこそ、所長が最初から最後まで対応します。</p>
     </div>
   </header>

@@ -46,7 +46,7 @@ hk_part('breadcrumb');
   <article <?php post_class('page-article post-article'); ?>>
     <header class="page-head">
       <div class="container">
-        <h1 class="page-head__title"><?php the_title(); ?></h1>
+        <h1 class="page-head__title"><?php echo esc_html(get_the_title()); ?></h1>
       </div>
     </header>
 
