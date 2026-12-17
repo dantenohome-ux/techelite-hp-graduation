@@ -380,13 +380,15 @@ a:hover { color: var(--c-accent); }
 .breadcrumb [aria-current] { color: var(--c-text-sub); }
 
 .page-head { padding-block: 48px; background: var(--c-sub-light); }
-.page-head__title { margin: 0; font-size: var(--fs-h2); line-height: 1.4; }
+.page-head__title { margin: 0; font-size: var(--fs-h2); line-height: 1.4; overflow-wrap: anywhere; } /* 空白のない長い英数字のタイトルでも、画面の幅に収める */
 
 .not-found { text-align: center; }
 .not-found .btn { margin: 8px 6px 0; }
 
 /* 管理画面（ブロックエディタ）で編集した本文 */
 .entry-content > * + * { margin-top: 1.2em; }
+/* 管理画面で貼り付けた長いURL・英数字の連続が、画面の幅を超えて横スクロールにならないようにする */
+.entry-content { overflow-wrap: anywhere; }
 .entry-content h2 {
   margin-top: 2em; padding-left: 14px; font-size: var(--fs-h3);
   border-left: 5px solid var(--c-sub);
