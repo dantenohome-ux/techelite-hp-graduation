@@ -148,6 +148,21 @@ function hk_seo_head() {
 add_action('wp_head', 'hk_seo_head', 5);
 
 /**
+ * ファビコン。管理画面の「サイトアイコン」が設定されていれば WordPress 標準の出力に任せ、
+ * 未設定のときだけ、テーマ同梱の画像（assets/img）を出す。
+ */
+function hk_favicon() {
+    if (has_site_icon()) {
+        return;
+    }
+    $base = get_template_directory_uri() . '/assets/img/';
+    echo '<link rel="icon" href="' . esc_url($base . 'favicon.svg') . '" type="image/svg+xml">' . "\n";
+    echo '<link rel="icon" href="' . esc_url($base . 'favicon.ico') . '" sizes="48x48">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($base . 'apple-touch-icon.png') . '">' . "\n";
+}
+add_action('wp_head', 'hk_favicon', 6);
+
+/**
  * 存在しないURLは、トップへ飛ばさず 404 ページを表示する（検索エンジンに404と伝えるため）。
  * 固定ページのURL規則が個別に作られる設定では、どの規則にも合わないURLがトップ扱いになり、
  * 200（正常）のままトップへ転送されてしまう。規則に合わなかったときは 404 にする。
