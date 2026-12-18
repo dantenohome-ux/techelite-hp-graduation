@@ -199,7 +199,7 @@ function hk_menu_current_class($classes, $item) {
     if ($path && hk_nav_is_current(preg_replace('#^' . preg_quote(untrailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH)), '#') . '#', '', $path))) {
         $classes[] = 'current-menu-item';
     }
-    return $classes;
+    return array_values(array_unique($classes));
 }
 add_filter('nav_menu_css_class', 'hk_menu_current_class', 10, 2);
 
