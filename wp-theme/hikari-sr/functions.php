@@ -60,6 +60,23 @@ function hk_enqueue_assets() {
 add_action('wp_enqueue_scripts', 'hk_enqueue_assets');
 
 /**
+ * Google Fonts の CSS を、画面の表示をじゃましない読み込みにする。
+ * 通常の <link rel="stylesheet"> は、読み込み・解析が終わるまで画面を表示しない（render-blocking）。
+ * media="print" で先に読み込み、読み込み後に media="all" へ切り替える。JS が使えない環境では、<noscript> で通常どおり読み込む。
+ * 文字は、読み込めるまで代わりの書体で表示される（URL の display=swap）。
+ */
+function hk_fonts_non_blocking($html, $handle) {
+    if ($handle !== 'hk-fonts') {
+        return $html;
+    }
+    $async = str_replace("media='all'", "media='print' onload=\"this.media='all'\"", $html);
+    // <noscript> 側は id を外す（同じ id が2つになり、HTML 検証で指摘されるため）
+    $fallback = str_replace(" id='" . $handle . "-css'", '', $html);
+    return $async . '<noscript>' . $fallback . '</noscript>' . "\n";
+}
+add_filter('style_loader_tag', 'hk_fonts_non_blocking', 10, 2);
+
+/**
  * Google Fonts への preconnect
  */
 function hk_resource_hints($urls, $relation_type) {
