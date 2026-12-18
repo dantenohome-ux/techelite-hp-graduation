@@ -110,10 +110,23 @@ function hk_plain($html) {
 }
 
 /**
- * OGP 画像（共通の1枚）。サイトアイコンではなく、テーマ内の画像を使う。
+ * OGP 画像（共通の1枚）。サイトアイコンではなく、テーマ内の画像を使う。トップ・固定ページ・一覧は、この1枚。
  */
 function hk_ogp_image() {
     return get_template_directory_uri() . '/assets/img/ogp.png';
+}
+
+/**
+ * 記事（コラム・お知らせ）の OGP 画像。アイキャッチがあればそれを、なければ共通の1枚。
+ */
+function hk_ogp_image_for_page() {
+    if (is_singular(['post', 'news']) && has_post_thumbnail()) {
+        $url = wp_get_attachment_image_url(get_post_thumbnail_id(), 'large');
+        if ($url) {
+            return $url;
+        }
+    }
+    return hk_ogp_image();
 }
 
 /**
@@ -148,7 +161,7 @@ function hk_seo_head() {
     if ($url !== '') {
         echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
     }
-    echo '<meta property="og:image" content="' . esc_url(hk_ogp_image()) . '">' . "\n";
+    echo '<meta property="og:image" content="' . esc_url(hk_ogp_image_for_page()) . '">' . "\n";
     echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 
     if (is_front_page()) {
