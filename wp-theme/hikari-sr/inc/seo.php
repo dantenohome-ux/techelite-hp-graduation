@@ -183,8 +183,29 @@ function hk_seo_head() {
             ],
             'areaServed'  => hk_opt('office_area'),
         ];
+        $hours = hk_opening_hours_schema(hk_opt('office_hours'));
+        if ($hours) {
+            $schema['openingHoursSpecification'] = $hours;
+        }
         echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
     }
+
+}
+
+/**
+ * 営業時間の文章（例：「平日9:00〜18:00（土日祝休み）」）から、構造化データの営業時間を作る。
+ * 「平日◯:◯◯〜◯:◯◯」の形が読み取れたときだけ、月〜金で返す。読み取れなければ、出力しない（誤った情報を出さない）。
+ */
+function hk_opening_hours_schema($text) {
+    if (!preg_match('/平日\s*(\d{1,2}):(\d{2})\s*[〜～~\-－ー]\s*(\d{1,2}):(\d{2})/u', (string) $text, $m)) {
+        return [];
+    }
+    return [[
+        '@type'     => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        'opens'     => sprintf('%02d:%s', (int) $m[1], $m[2]),
+        'closes'    => sprintf('%02d:%s', (int) $m[3], $m[4]),
+    ]];
 }
 add_action('wp_head', 'hk_seo_head', 5);
 
