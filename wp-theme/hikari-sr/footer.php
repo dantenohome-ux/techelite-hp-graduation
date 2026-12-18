@@ -37,6 +37,7 @@ $access_line  = rtrim(trim((string) ($access_lines[0] ?? '')), '。');
       wp_nav_menu([
           'theme_location' => 'footer',
           'container'      => false,
+          'menu_id'        => 'footer-nav-list',
           'menu_class'     => 'footer-nav__list',
           'depth'          => 1,
           'fallback_cb'    => function () {
