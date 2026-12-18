@@ -191,6 +191,37 @@ function hk_favicon() {
 add_action('wp_head', 'hk_favicon', 6);
 
 /**
+ * 一覧ページ（コラム・お知らせ・カテゴリ・分類）の canonical（正規 URL）。
+ * WordPress 標準は、固定ページと記事の詳細にしか出さないため、一覧にはここで出す。
+ * ページ送りは、そのページ自身の URL。?utm_… などのパラメータは含めない。
+ */
+function hk_canonical_archive() {
+    if (is_singular() || is_front_page() || is_404() || is_search()) {
+        return;
+    }
+    $base = '';
+    if (is_home()) {
+        $page_for_posts = (int) get_option('page_for_posts');
+        $base           = $page_for_posts ? get_permalink($page_for_posts) : home_url('/');
+    } elseif (is_category() || is_tax('news_cat')) {
+        $link = get_term_link(get_queried_object());
+        $base = is_wp_error($link) ? '' : $link;
+    } elseif (is_post_type_archive('news')) {
+        $base = get_post_type_archive_link('news');
+    }
+    if (!$base) {
+        return;
+    }
+    $paged = (int) get_query_var('paged');
+    if ($paged > 1) {
+        global $wp_rewrite;
+        $base = user_trailingslashit(trailingslashit($base) . $wp_rewrite->pagination_base . '/' . $paged);
+    }
+    echo '<link rel="canonical" href="' . esc_url($base) . '">' . "\n";
+}
+add_action('wp_head', 'hk_canonical_archive', 6);
+
+/**
  * 存在しないURLは、トップへ飛ばさず 404 ページを表示する（検索エンジンに404と伝えるため）。
  * 固定ページのURL規則が個別に作られる設定では、どの規則にも合わないURLがトップ扱いになり、
  * 200（正常）のままトップへ転送されてしまう。規則に合わなかったときは 404 にする。
