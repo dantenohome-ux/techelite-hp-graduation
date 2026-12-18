@@ -190,6 +190,24 @@ function hk_seo_head() {
         echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
     }
 
+    // 記事（コラム・お知らせ）の構造化データ
+    if (is_singular(['post', 'news'])) {
+        $post_id = get_queried_object_id();
+        $author  = is_singular('post') ? trim((string) get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id))) : '';
+        $article = [
+            '@context'         => 'https://schema.org',
+            '@type'            => is_singular('post') ? 'BlogPosting' : 'Article',
+            'headline'         => wp_strip_all_tags(get_the_title($post_id)),
+            'description'      => $desc,
+            'image'            => hk_ogp_image_for_page(),
+            'datePublished'    => get_post_time('c', true, $post_id),
+            'dateModified'     => get_post_modified_time('c', true, $post_id),
+            'mainEntityOfPage' => get_permalink($post_id),
+            'author'           => $author !== '' ? ['@type' => 'Person', 'name' => $author] : ['@type' => 'Organization', 'name' => $site],
+            'publisher'        => ['@type' => 'Organization', 'name' => $site, 'url' => home_url('/')],
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($article, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+    }
 }
 
 /**
