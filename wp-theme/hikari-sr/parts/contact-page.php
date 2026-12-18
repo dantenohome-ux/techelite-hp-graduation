@@ -17,7 +17,7 @@ $tel   = hk_opt('office_tel');
     <div class="container">
       <h1 class="page-head__title">お問い合わせ</h1>
       <p class="page-head__lead"><?php echo esc_html($lead); ?></p>
-      <ol class="steps" aria-label="お問い合わせの流れ">
+      <ol class="steps">
         <?php foreach ($steps as $no => $label) : ?>
           <li class="steps__item<?php echo $no === $step ? ' is-current' : ''; ?>"<?php echo $no === $step ? ' aria-current="step"' : ''; ?>>
             <span class="steps__no"><?php echo (int) $no; ?></span><?php echo esc_html($label); ?>

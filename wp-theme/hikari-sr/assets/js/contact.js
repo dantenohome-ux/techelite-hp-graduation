@@ -10,6 +10,8 @@
   if (hp) {
     hp.setAttribute('tabindex', '-1');
     hp.setAttribute('autocomplete', 'off');
+    // 読み上げ対象から外す。HTML に直接書くと、フォーカスできる欄を含む aria-hidden になり検証でエラーになるため、ここで付ける
+    hp.closest('.cform__hp').setAttribute('aria-hidden', 'true');
   }
 
   var config = window.hkContact;

@@ -38,6 +38,7 @@ if (!defined('ABSPATH')) {
       wp_nav_menu([
           'theme_location' => 'global',
           'container'      => false,
+          'menu_id'        => 'global-nav-list',
           'menu_class'     => 'global-nav__list',
           'depth'          => 1,
           'fallback_cb'    => function () {
