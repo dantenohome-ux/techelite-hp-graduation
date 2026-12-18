@@ -51,10 +51,10 @@ $access_line  = rtrim(trim((string) ($access_lines[0] ?? '')), '。');
 </footer>
 
 <?php /* SP：画面下の固定ボタン（設計書 §8） */ ?>
-<div class="fixed-cta" role="region" aria-label="お問い合わせ">
+<section class="fixed-cta" aria-label="お問い合わせ">
   <a class="btn btn--accent" href="<?php echo esc_url(hk_contact_url()); ?>">お問い合わせ</a>
   <a class="btn btn--outline" href="<?php echo esc_url(hk_tel_href($tel)); ?>">電話する</a>
-</div>
+</section>
 
 <?php wp_footer(); ?>
 </body>
