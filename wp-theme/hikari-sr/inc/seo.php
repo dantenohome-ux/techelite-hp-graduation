@@ -43,12 +43,13 @@ add_filter('pre_get_document_title', function ($title) {
  * ページの説明（description）。固定ページは ACF の seo_description、なければ本文冒頭から自動生成。
  */
 function hk_seo_description() {
+    $office = hk_opt('office_name');
     if (is_front_page()) {
         $custom = trim((string) hk_field('seo_description', get_queried_object_id()));
-        return $custom !== '' ? $custom : hk_plain(hk_opt('hero_sub'));
+        return $custom !== '' ? $custom : hk_plain('横浜市の社会保険労務士事務所です。' . hk_opt('hero_sub'));
     }
     if (function_exists('hk_is_contact_page') && hk_is_contact_page()) {
-        return '助成金・就業規則・労務顧問のご相談を受け付けています。フォームから、内容を入力してお送りください。';
+        return '助成金・就業規則・労務顧問のご相談を受け付けています。お名前・メールアドレス・相談内容を入力してお送りください。内容を確認のうえ、ご連絡します。';
     }
     if (is_singular()) {
         $id     = get_queried_object_id();
@@ -57,19 +58,46 @@ function hk_seo_description() {
             return $custom;
         }
         $post = get_post($id);
-        $text = $post ? hk_plain($post->post_excerpt !== '' ? $post->post_excerpt : $post->post_content) : '';
+        if ($post && $post->post_excerpt !== '') {
+            return hk_plain($post->post_excerpt);
+        }
+        // ACF で内容を管理するページは、本文が空か短いので、ページごとの既定の説明を使う
+        $defaults = hk_seo_page_defaults();
+        if ($post && isset($defaults[$post->post_name])) {
+            return $defaults[$post->post_name];
+        }
+        $text = $post ? hk_plain($post->post_content) : '';
         return $text !== '' ? $text : hk_plain(hk_opt('hero_sub'));
     }
     if (is_home()) {
-        return '助成金・就業規則・労務管理について、社会保険労務士がわかりやすく解説するコラムです。';
+        return '助成金・就業規則・労働時間・残業代など、労務管理について、社会保険労務士がわかりやすく解説するコラムです。申請や見直しの前に確認したいポイントをまとめています。';
     }
     if (is_category()) {
-        return single_cat_title('', false) . 'に関するコラムの一覧です。' . hk_opt('office_name') . 'が解説します。';
+        $cat = single_cat_title('', false);
+        return $cat . 'に関するコラムの一覧です。' . $office . 'の社会保険労務士が、' . $cat . 'について、実務の視点でわかりやすく解説します。';
     }
-    if (is_post_type_archive('news') || is_tax('news_cat')) {
-        return hk_opt('office_name') . 'からのお知らせの一覧です。';
+    if (is_tax('news_cat')) {
+        $term = single_term_title('', false);
+        return $term . 'のお知らせの一覧です。' . $office . 'からの、法改正に関する情報・事務所のお知らせ・スタッフ募集などを掲載しています。';
+    }
+    if (is_post_type_archive('news')) {
+        return $office . 'からのお知らせの一覧です。法改正に関する情報、事務所のお知らせ、スタッフ募集などを掲載しています。';
     }
     return '';
+}
+
+/**
+ * 管理画面で内容を管理する固定ページの、既定の説明（100字前後）。
+ * ACF の「ページの説明」や、固定ページの抜粋があれば、そちらを優先する。
+ */
+function hk_seo_page_defaults() {
+    $office = hk_opt('office_name');
+    return [
+        'about'   => $office . 'の事務所案内です。所長とスタッフの紹介、事務所の特長、所在地・営業時間・アクセスをご案内します。助成金と就業規則のご相談はお任せください。',
+        'service' => '助成金の申請支援、就業規則の作成・見直し、労務顧問のサービス内容と料金の目安をご紹介します。ご相談から受給までの流れ、助成金の事例もご覧いただけます。',
+        'voice'   => $office . 'をご利用いただいた企業のお客様の声をご紹介します。助成金の申請、就業規則の見直し、労務のご相談について、実際のご感想をご覧ください。',
+        'faq'     => '助成金・就業規則・料金・進め方など、' . $office . 'へのご相談の前によくいただくご質問にお答えします。費用や対応の範囲も、あわせてご確認いただけます。',
+    ];
 }
 
 /**
