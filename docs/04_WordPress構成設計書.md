@@ -325,6 +325,7 @@ register_taxonomy('news_cat', 'news', [
 - ファビコンは、ロゴマークと同じ図柄（`assets/img/favicon.svg`・`favicon.ico`・`apple-touch-icon.png`）を `wp_head` に出す。管理画面の「サイトアイコン」を設定した場合は、そちらを優先する（`inc/seo.php` の `hk_favicon`）。
 - 確認画面・完了画面・404・検索結果は `noindex` とする。
 - 存在しない URL は、トップへ転送せず 404 を返す（固定ページの URL 規則が個別に作られる設定では、規則に合わない URL がトップ扱いになるため、`parse_request` で 404 にする）。
+- Google Fonts の CSS は、画面の表示をじゃましない読み込みにする（`media="print"` で先に読み込み、読み込み後に `all` へ切り替え。`<noscript>` で JS なしの環境にも対応。`functions.php` の `hk_fonts_non_blocking()`）。文字は読み込めるまで代わりの書体で表示される（`display=swap`）。
 - XML サイトマップは WordPress 標準（`/wp-sitemap.xml`）を使う。確認・完了ページ（noindex）と投稿者のページ（コラム一覧へ移動）は載せない。
 - 画像は WebP 変換（アップロード時に各サイズを WebP で作成。`functions.php`）、遅延読み込み（WordPress 標準の `loading="lazy"`）。
 - 構造化データ：LocalBusiness（トップのみ、事務所情報）、BreadcrumbList（トップ以外）。
