@@ -721,7 +721,7 @@ a.tag:hover { background: #d7e3f3; }
 
 /* 確認画面：項目名と入力内容を、横並びの一覧にする */
 .mw_wp_form_confirm .cform__notice, .mw_wp_form_confirm .req, .mw_wp_form_confirm .opt, .mw_wp_form_confirm .cform__help, .mw_wp_form_confirm .cform__hp { display: none; }
-.mw_wp_form_confirm .cform__field { position: relative; margin: 0; padding: 18px 0 18px 224px; border-bottom: 1px solid var(--c-line); line-height: 1.8; overflow-wrap: anywhere; }
+.mw_wp_form_confirm .cform__field { position: relative; margin: 0; padding: 18px 0 18px 224px; border-bottom: 1px solid var(--c-line); line-height: 1.8; overflow-wrap: anywhere; min-height: calc(37px + 1.8em); }
 .mw_wp_form_confirm .cform__label { position: absolute; left: 0; top: 18px; width: 200px; margin: 0; color: var(--c-text-sub); }
 
 /* 完了画面 */
