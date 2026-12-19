@@ -87,7 +87,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
       <ul class="staff-list">
         <?php foreach ($staff as $row) : ?>
           <li class="card staff">
-            <span class="staff__avatar" aria-hidden="true"><?php echo esc_html($row['staff_name'] ?? ''); ?></span>
+            <span class="staff__avatar" aria-hidden="true"><?php echo esc_html(mb_substr((string) ($row['staff_name'] ?? ''), 0, 1)); ?></span>
             <div class="staff__info">
               <h3 class="staff__name"><?php echo esc_html($row['staff_name'] ?? ''); ?></h3>
               <p class="staff__license"><?php echo esc_html($row['staff_license'] ?? ''); ?></p>
