@@ -305,3 +305,29 @@ function hk_text($text, $mode = 'narrow') {
     $pc   = $mode === 'none' ? '' : '<br class="br-pc">';
     return str_replace(['｜', '¦'], [$br, $pc], $html);
 }
+
+/**
+ * 本文中の、他サイトへのリンクを、別のタブで開く。
+ * 管理画面で本文を書き換えても効くよう、出力時に付ける（target と rel が、すでにあるリンクは、そのまま）。
+ */
+function hk_external_links_new_tab($content) {
+    if (strpos($content, 'href=') === false || !class_exists('WP_HTML_Tag_Processor')) {
+        return $content;
+    }
+    $host = wp_parse_url(home_url(), PHP_URL_HOST);
+    $tags = new WP_HTML_Tag_Processor($content);
+    while ($tags->next_tag('a')) {
+        $href = (string) $tags->get_attribute('href');
+        if (!preg_match('#^https?://#i', $href)) {
+            continue;
+        }
+        $link_host = wp_parse_url($href, PHP_URL_HOST);
+        if (!$link_host || strcasecmp($link_host, (string) $host) === 0 || $tags->get_attribute('target')) {
+            continue;
+        }
+        $tags->set_attribute('target', '_blank');
+        $tags->set_attribute('rel', 'noopener noreferrer');
+    }
+    return $tags->get_updated_html();
+}
+add_filter('the_content', 'hk_external_links_new_tab', 20);
