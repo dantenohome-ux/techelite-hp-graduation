@@ -695,8 +695,9 @@ a.tag:hover { background: #d7e3f3; }
 
 .cform__notice { margin: 0; padding: 16px 20px; border-radius: var(--radius); background: #e6f2f3; color: var(--c-accent-dark); font-size: var(--fs-m); line-height: 1.7; }
 .cform__field { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
-.cform__label { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 0; font-size: var(--fs-m); font-weight: 700; line-height: 1.6; }
+.cform__label { display: block; margin: 0 0 8px; padding: 0; font-size: var(--fs-m); font-weight: 700; line-height: 1.6; }
 .req, .opt { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: var(--fs-s); font-weight: 700; line-height: 1.6; }
+.cform__label .req, .cform__label .opt { margin-left: 10px; vertical-align: middle; }
 .req { background: var(--c-accent); color: #fff; }
 .opt { background: #eef1f6; color: var(--c-text-sub); }
 .cform__help { margin: 0 0 10px; font-size: var(--fs-m); line-height: 1.7; color: var(--c-text-sub); }
