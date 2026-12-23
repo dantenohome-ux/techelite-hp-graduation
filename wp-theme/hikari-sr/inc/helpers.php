@@ -95,7 +95,7 @@ function hk_tel_href($tel) {
  * 無ければテーマ内の仮写真（assets/img/boss.webp）を出す。
  * 仮写真：Pexels（RDNE Stock project）、Pexels ライセンス。本番では ACF から差し替える。
  *
- * @param bool $priority true のとき、先頭表示用に遅延読み込みを外す（トップのメイン画像用）
+ * @param bool $priority true のとき、先頭表示用に遅延読み込みを外す（トップのメイン画像・事務所案内の所長の写真）
  */
 function hk_boss_photo($priority = false) {
     $about    = get_page_by_path('about');
