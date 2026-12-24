@@ -28,7 +28,7 @@
             "name": "office_zip",
             "aria-label": "",
             "type": "text",
-            "instructions": "例：231-0015（ハイフンあり）",
+            "instructions": "例：231-0015（半角の数字とハイフン）",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -68,7 +68,7 @@
             "name": "office_tel",
             "aria-label": "",
             "type": "text",
-            "instructions": "例：045-123-4567（電話ボタンの発信先にも使われます）",
+            "instructions": "例：045-123-4567（半角の数字とハイフン。電話ボタンの発信先にも使われます）",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -88,7 +88,7 @@
             "name": "office_fax",
             "aria-label": "",
             "type": "text",
-            "instructions": "例：045-123-4568",
+            "instructions": "例：045-123-4568（半角の数字とハイフン）",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
