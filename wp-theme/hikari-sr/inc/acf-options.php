@@ -78,3 +78,17 @@ function hk_acf_validate_granted($valid, $value) {
     return $valid;
 }
 add_filter('acf/validate_value/key=field_hk_stat_granted', 'hk_acf_validate_granted', 10, 2);
+
+/**
+ * 地図は、Google マップの「地図を埋め込む」のコード（iframe）であること。
+ */
+function hk_acf_validate_map($valid, $value) {
+    if ($valid !== true || $value === '' || $value === null) {
+        return $valid;
+    }
+    if (hk_map_embed_src((string) $value) === '') {
+        return 'Google マップの「地図を埋め込む」で出る、<iframe …> で始まるコードを、そのまま貼り付けてください。';
+    }
+    return $valid;
+}
+add_filter('acf/validate_value/key=field_hk_office_map', 'hk_acf_validate_map', 10, 2);

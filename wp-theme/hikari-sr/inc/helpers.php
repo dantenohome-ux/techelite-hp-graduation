@@ -305,3 +305,22 @@ function hk_text($text, $mode = 'narrow') {
     $pc   = $mode === 'none' ? '' : '<br class="br-pc">';
     return str_replace(['｜', '¦'], [$br, $pc], $html);
 }
+
+/**
+ * 地図の入力欄（Google マップの「地図を埋め込む」のコード）から、地図の URL だけを取り出す。
+ * Google マップの埋め込み用の URL（https://www.google.com/maps/embed…）以外は、使わない（空文字を返す）。
+ * 引用符の前に「\」が付いた形（\"）で保存されていても、読み取れる。
+ */
+function hk_map_embed_src($raw) {
+    if (!is_string($raw) || !preg_match('#\bsrc\s*=\s*\\\\?["\']([^"\'\\\\]+)#i', $raw, $m)) {
+        return '';
+    }
+    $url   = html_entity_decode(trim($m[1]), ENT_QUOTES);
+    $parts = wp_parse_url($url);
+    $host  = strtolower((string) ($parts['host'] ?? ''));
+    $path  = (string) ($parts['path'] ?? '');
+    if (($parts['scheme'] ?? '') !== 'https' || !in_array($host, ['www.google.com', 'maps.google.com'], true) || strpos($path, '/maps/embed') !== 0) {
+        return '';
+    }
+    return $url;
+}

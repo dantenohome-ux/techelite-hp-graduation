@@ -127,14 +127,9 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
           <?php endforeach; ?>
         </dl>
         <div class="office__access">
-          <?php if ($map) : ?>
-            <?php
-            // ACF の oEmbed は iframe の HTML を、URL 入力なら URL を返す。どちらでも表示できるようにする
-            $map_html = (strpos($map, '<iframe') !== false)
-                ? wp_kses($map, ['iframe' => ['src' => true, 'width' => true, 'height' => true, 'title' => true, 'loading' => true, 'allowfullscreen' => true, 'referrerpolicy' => true, 'style' => true]])
-                : wp_oembed_get($map);
-            ?>
-            <div class="office__map"><?php echo $map_html ?: ''; // 上で wp_kses／oEmbed 済み ?></div>
+          <?php $map_src = hk_map_embed_src((string) $map); ?>
+          <?php if ($map_src !== '') : ?>
+            <div class="office__map"><iframe src="<?php echo esc_url($map_src); ?>" title="地図：事務所の場所" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <?php endif; ?>
           <h3 class="office__access-title"><?php echo esc_html($access_lines[0] ?? ''); ?></h3>
           <?php if (!empty($access_lines[1])) : ?>

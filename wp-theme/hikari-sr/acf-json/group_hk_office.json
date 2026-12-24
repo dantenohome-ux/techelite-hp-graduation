@@ -166,8 +166,8 @@
             "label": "地図",
             "name": "office_map",
             "aria-label": "",
-            "type": "oembed",
-            "instructions": "Google マップの共有URL、または埋め込みコード（iframe）を貼り付けます。",
+            "type": "textarea",
+            "instructions": "Google マップで事務所を表示し、「共有」→「地図を埋め込む」→「HTMLをコピー」で出る、<iframe …> で始まるコードを、そのまま貼り付けます。URL だけでは、表示されません。",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -175,8 +175,11 @@
                 "class": "",
                 "id": ""
             },
-            "width": "",
-            "height": ""
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
         },
         {
             "key": "field_hk_office_area",
