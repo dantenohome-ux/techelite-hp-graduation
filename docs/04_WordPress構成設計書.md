@@ -116,7 +116,7 @@ register_taxonomy('news_cat', 'news', [
 | メール | `office_mail` | メール | ○ | info@hikari-sr.jp |
 | 営業時間 | `office_hours` | テキストエリア | ○ | 平日9:00〜18:00（土日祝休み）。事前連絡で夜間・土曜も可 |
 | アクセス文 | `office_access` | テキストエリア | ○ | JR根岸線 関内駅から徒歩6分。（改行）駐車場なし（近隣のコインパーキングをご案内します）。フッターには1行目のみ表示 |
-| 地図 | `office_map` | oEmbed／URL | － | Google マップの埋め込み |
+| 地図 | `office_map` | テキストエリア | － | Google マップの埋め込みコード（iframe）。地図の URL だけを取り出して表示する。Google マップ以外の URL は表示しない（oEmbed は、Google マップに対応していないため使わない） |
 | 対応エリア | `office_area` | テキスト | ○ | 事務所から車で1時間ほど／オンラインは全国 |
 | 登録番号 | `office_reg_no` | テキスト | － | 第14123456号 |
 | 所属会 | `office_assoc` | テキスト | － | 神奈川県社会保険労務士会 |
