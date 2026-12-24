@@ -135,8 +135,6 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
                 : wp_oembed_get($map);
             ?>
             <div class="office__map"><?php echo $map_html ?: ''; // 上で wp_kses／oEmbed 済み ?></div>
-          <?php else : ?>
-            <div class="office__map office__map--ph" role="img" aria-label="地図（準備中）"><p>地図（Google マップ）</p></div>
           <?php endif; ?>
           <h3 class="office__access-title"><?php echo esc_html($access_lines[0] ?? ''); ?></h3>
           <?php if (!empty($access_lines[1])) : ?>

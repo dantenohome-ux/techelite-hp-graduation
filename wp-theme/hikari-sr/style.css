@@ -543,8 +543,6 @@ a:hover { color: var(--c-accent); }
 .office__access { flex: 1 1 0; min-width: 0; }
 .office__map { height: 260px; border-radius: 12px; overflow: hidden; background: var(--c-sub-light); }
 .office__map iframe { width: 100%; height: 100%; border: 0; }
-.office__map--ph { display: flex; align-items: center; justify-content: center; color: var(--c-text-sub); font-size: var(--fs-m); }
-.office__map--ph p { margin: 0; }
 .office__access-title { margin: 16px 0 0; font-size: var(--fs-h4); line-height: 1.5; color: var(--c-main); }
 .office__access-text { margin: 12px 0 0; font-size: var(--fs-m); line-height: 1.7; }
 
