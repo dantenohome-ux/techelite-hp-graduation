@@ -87,7 +87,7 @@ function hk_acf_validate_map($valid, $value) {
         return $valid;
     }
     if (hk_map_embed_src((string) $value) === '') {
-        return 'Google マップの「地図を埋め込む」で出る、<iframe …> で始まるコードを、そのまま貼り付けてください。';
+        return 'Google マップの「地図を埋め込む」で出る、&lt;iframe …&gt; で始まるコードを、そのまま貼り付けてください。';
     }
     return $valid;
 }

@@ -127,7 +127,7 @@
             "name": "office_hours",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "1行目がお問い合わせ帯などに表示されます。例：平日9:00〜18:00（土日祝休み）／2行目に夜間・土曜の対応を記入",
+            "instructions": "1行目がお問い合わせ帯などに表示されます。2行目に夜間・土曜の対応を記入してください。<br>例：平日9:00〜18:00（土日祝休み）／事前連絡で夜間・土曜も可",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -167,7 +167,7 @@
             "name": "office_map",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "Google マップで事務所を表示し、「共有」→「地図を埋め込む」→「HTMLをコピー」で出る、<iframe …> で始まるコードを、そのまま貼り付けます。URL だけでは、表示されません。",
+            "instructions": "Google マップで事務所を表示し、「共有」→「地図を埋め込む」→「HTMLをコピー」で出る、&lt;iframe …&gt; で始まるコードを、そのまま貼り付けます。URL だけでは、表示されません。",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
