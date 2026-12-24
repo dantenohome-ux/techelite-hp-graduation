@@ -318,6 +318,7 @@ a:hover { color: var(--c-accent); }
 }
 .site-footer a { color: #fff; }
 .site-footer a:hover { color: var(--c-sub-light); }
+.footer-nav__list .current-menu-item > a { font-weight: 700; box-shadow: inset 0 -2px 0 var(--c-sub); }
 
 .site-footer__inner {
   display: flex;
