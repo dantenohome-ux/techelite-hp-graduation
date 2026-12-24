@@ -477,11 +477,11 @@ a:hover { color: var(--c-accent); }
    ========================================================== */
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
 
-.case { display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 12px; background: var(--c-bg-alt); }
+.case { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 12px; background: var(--c-bg-alt); }
 .case .badge { align-self: flex-start; }
 .case__label { margin: 0; font-size: var(--fs-s); line-height: 1.6; color: var(--c-text-sub); }
 .case__issue { margin: 0; font-family: var(--f-heading); font-size: var(--fs-h4); font-weight: 700; line-height: 1.5; color: var(--c-main); }
-.case__result { margin: 0; font-size: var(--fs-m); line-height: 1.7; }
+.case__result { margin: 0; font-size: var(--fs-m); line-height: 1.7; overflow-wrap: anywhere; } /* 区切りのない長い文字列でも、カードからはみ出さない */
 
 .voice { display: flex; flex-direction: column; gap: 20px; padding: 36px; }
 .voice__body { margin: 0; font-size: var(--fs-l); line-height: 1.8; }
