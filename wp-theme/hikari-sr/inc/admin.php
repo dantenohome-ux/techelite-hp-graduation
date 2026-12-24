@@ -47,8 +47,8 @@ add_action('init', 'hk_disable_tags');
  * 制作側のアカウントか。制作側は、管理画面のメニューをすべて使える。
  * 既定は「admin」。wp-config.php で HK_DEVELOPERS（ログイン名の配列）を定義すると差し替えられる。
  */
-function hk_is_developer() {
-    $user = wp_get_current_user();
+function hk_is_developer($user = null) {
+    $user = $user ?: wp_get_current_user();
     if (!$user || !$user->exists()) {
         return false;
     }
@@ -91,6 +91,32 @@ function hk_cleanup_dashboard() {
     remove_meta_box('dashboard_quick_press', 'dashboard', 'side');
 }
 add_action('wp_dashboard_setup', 'hk_cleanup_dashboard');
+
+/**
+ * 固定ページの削除（ゴミ箱への移動を含む）を、制作側以外にはさせない。
+ * トップ・お問い合わせ（入力・確認・完了）などを消すと、サイトやフォームの流れが壊れるため。
+ * 編集と、固定ページの追加は、これまでどおり使える。
+ * 権限そのものを外すので、一覧の「ゴミ箱へ移動」や、編集画面の同じ操作も、自動で表示されなくなる。
+ */
+function hk_block_page_delete($caps, $cap, $user_id, $args) {
+    if ($cap !== 'delete_post' || empty($args[0]) || get_post_type($args[0]) !== 'page') {
+        return $caps;
+    }
+    $user = get_userdata($user_id);
+    if ($user && hk_is_developer($user)) {
+        return $caps;
+    }
+    return ['do_not_allow'];
+}
+add_filter('map_meta_cap', 'hk_block_page_delete', 10, 4);
+
+/** 固定ページ一覧の「一括操作」からも、「ゴミ箱へ移動」を外す（制作側以外）。 */
+add_filter('bulk_actions-edit-page', function ($actions) {
+    if (!hk_is_developer()) {
+        unset($actions['trash']);
+    }
+    return $actions;
+});
 
 /**
  * 固定ページにも「抜粋」を使う。ページの説明（description）を、ACF が無い環境でも管理画面から入れられるようにする。

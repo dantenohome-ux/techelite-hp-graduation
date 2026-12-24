@@ -695,8 +695,9 @@ a.tag:hover { background: #d7e3f3; }
 
 .cform__notice { margin: 0; padding: 16px 20px; border-radius: var(--radius); background: #e6f2f3; color: var(--c-accent-dark); font-size: var(--fs-m); line-height: 1.7; }
 .cform__field { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
-.cform__label { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 0; font-size: var(--fs-m); font-weight: 700; line-height: 1.6; }
+.cform__label { display: block; margin: 0 0 8px; padding: 0; font-size: var(--fs-m); font-weight: 700; line-height: 1.6; }
 .req, .opt { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: var(--fs-s); font-weight: 700; line-height: 1.6; }
+.cform__label .req, .cform__label .opt { margin-left: 10px; vertical-align: middle; }
 .req { background: var(--c-accent); color: #fff; }
 .opt { background: #eef1f6; color: var(--c-text-sub); }
 .cform__help { margin: 0 0 10px; font-size: var(--fs-m); line-height: 1.7; color: var(--c-text-sub); }
@@ -720,7 +721,7 @@ a.tag:hover { background: #d7e3f3; }
 
 /* 確認画面：項目名と入力内容を、横並びの一覧にする */
 .mw_wp_form_confirm .cform__notice, .mw_wp_form_confirm .req, .mw_wp_form_confirm .opt, .mw_wp_form_confirm .cform__help, .mw_wp_form_confirm .cform__hp { display: none; }
-.mw_wp_form_confirm .cform__field { position: relative; margin: 0; padding: 18px 0 18px 224px; border-bottom: 1px solid var(--c-line); line-height: 1.8; overflow-wrap: anywhere; }
+.mw_wp_form_confirm .cform__field { position: relative; margin: 0; padding: 18px 0 18px 224px; border-bottom: 1px solid var(--c-line); line-height: 1.8; overflow-wrap: anywhere; min-height: calc(37px + 1.8em); }
 .mw_wp_form_confirm .cform__label { position: absolute; left: 0; top: 18px; width: 200px; margin: 0; color: var(--c-text-sub); }
 
 /* 完了画面 */
@@ -766,6 +767,11 @@ a.tag:hover { background: #d7e3f3; }
   .card, .reason { padding: 28px 24px; }
   .hero__inner { flex-direction: column; align-items: stretch; gap: 40px; }
   .hero__photo { flex: none; width: 100%; max-width: 400px; height: 320px; margin-inline: auto; }
+}
+/* タブレット幅（600〜1100px）：ヒーローを縦に積むので、文章とボタンを中央にそろえる。スマホ（599px 以下）は左そろえのまま */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .hero__copy { align-items: center; text-align: center; }
+  .hero__actions { justify-content: center; }
 }
 
 /* ==========================================================

@@ -53,7 +53,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
   <header class="page-head">
     <div class="container">
       <h1 class="page-head__title"><?php echo esc_html(get_the_title()); ?></h1>
-      <p class="page-head__lead">3名の小さな事務所だからこそ、所長が最初から最後まで対応します。</p>
+      <p class="page-head__lead"><?php echo hk_text('少人数の事務所だからこそ、｜所長が最初から最後まで対応します。', 'sp'); ?></p>
     </div>
   </header>
 
@@ -61,7 +61,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
     <div class="container greeting greeting--top">
       <?php /* 所長写真：トップ・ごあいさつ・事務所案内で同じ1枚（hk_boss_photo。ACF の boss_photo を優先） */ ?>
       <div class="greeting__photo boss-photo">
-        <?php echo hk_boss_photo(); // 属性は関数内で esc 済み ?>
+        <?php echo hk_boss_photo(true); // 最初の画面で見える写真（LCP）なので、遅延読み込みにしない。属性は関数内で esc 済み ?>
       </div>
       <div class="greeting__copy">
         <p class="section-head__en">DIRECTOR</p>
@@ -87,7 +87,7 @@ $access_lines = preg_split('/\R/u', trim(hk_opt('office_access')), 2);
       <ul class="staff-list">
         <?php foreach ($staff as $row) : ?>
           <li class="card staff">
-            <span class="staff__avatar" aria-hidden="true"><?php echo esc_html($row['staff_name'] ?? ''); ?></span>
+            <span class="staff__avatar" aria-hidden="true"><?php echo esc_html(mb_substr((string) ($row['staff_name'] ?? ''), 0, 1)); ?></span>
             <div class="staff__info">
               <h3 class="staff__name"><?php echo esc_html($row['staff_name'] ?? ''); ?></h3>
               <p class="staff__license"><?php echo esc_html($row['staff_license'] ?? ''); ?></p>
