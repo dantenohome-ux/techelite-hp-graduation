@@ -95,7 +95,7 @@ function hk_tel_href($tel) {
  * 無ければテーマ内の仮写真（assets/img/boss.webp）を出す。
  * 仮写真：Pexels（RDNE Stock project）、Pexels ライセンス。本番では ACF から差し替える。
  *
- * @param bool $priority true のとき、先頭表示用に遅延読み込みを外す（トップのメイン画像用）
+ * @param bool $priority true のとき、先頭表示用に遅延読み込みを外す（トップのメイン画像・事務所案内の所長の写真）
  */
 function hk_boss_photo($priority = false) {
     $about    = get_page_by_path('about');
@@ -324,3 +324,29 @@ function hk_map_embed_src($raw) {
     }
     return $url;
 }
+
+/**
+ * 本文中の、他サイトへのリンクを、別のタブで開く。
+ * 管理画面で本文を書き換えても効くよう、出力時に付ける（target と rel が、すでにあるリンクは、そのまま）。
+ */
+function hk_external_links_new_tab($content) {
+    if (strpos($content, 'href=') === false || !class_exists('WP_HTML_Tag_Processor')) {
+        return $content;
+    }
+    $host = wp_parse_url(home_url(), PHP_URL_HOST);
+    $tags = new WP_HTML_Tag_Processor($content);
+    while ($tags->next_tag('a')) {
+        $href = (string) $tags->get_attribute('href');
+        if (!preg_match('#^https?://#i', $href)) {
+            continue;
+        }
+        $link_host = wp_parse_url($href, PHP_URL_HOST);
+        if (!$link_host || strcasecmp($link_host, (string) $host) === 0 || $tags->get_attribute('target')) {
+            continue;
+        }
+        $tags->set_attribute('target', '_blank');
+        $tags->set_attribute('rel', 'noopener noreferrer');
+    }
+    return $tags->get_updated_html();
+}
+add_filter('the_content', 'hk_external_links_new_tab', 20);
