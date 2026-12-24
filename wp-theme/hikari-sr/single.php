@@ -14,6 +14,8 @@ hk_part('breadcrumb');
   $cat      = $cats ? $cats[0] : null;
   $service  = hk_column_service($cat ? $cat->slug : '');
   $post_id  = get_the_ID();
+  $prev     = get_previous_post(); // 古い方
+  $next     = get_next_post();     // 新しい方
 
   // 関連コラム：同じカテゴリ3件。足りなければ新着で補う（現在の記事は除く）
   $related_ids = [];
@@ -78,6 +80,12 @@ hk_part('breadcrumb');
             <a class="btn btn--outline" href="<?php echo esc_url(home_url('/service/#' . $service[3])); ?>"><?php echo esc_html($service[2]); ?></a>
           </div>
         </aside>
+
+        <nav class="post-nav" aria-label="前後のコラム">
+          <span class="post-nav__prev"><?php if ($prev) : ?><a href="<?php echo esc_url(get_permalink($prev)); ?>">‹ 前の記事</a><?php endif; ?></span>
+          <span class="post-nav__next"><?php if ($next) : ?><a href="<?php echo esc_url(get_permalink($next)); ?>">次の記事 ›</a><?php endif; ?></span>
+        </nav>
+        <p class="post-back"><a class="btn btn--outline" href="<?php echo esc_url(hk_column_url()); ?>">コラム一覧へ戻る</a></p>
       </div>
     </div>
 
