@@ -632,7 +632,6 @@ a.tag:hover { background: #d7e3f3; }
 .column-card__body { padding: 20px 24px 24px; }
 .column-card__meta { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-s); line-height: 1.6; color: var(--c-text-sub); }
 .column-card__title { margin: 12px 0 0; font-size: var(--fs-l); line-height: 1.7; }
-.column-card__title a { color: var(--c-main); text-decoration: none; }
 .column-card__excerpt {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -645,6 +644,7 @@ a.tag:hover { background: #d7e3f3; }
   min-height: calc(1.7em * 3);
   color: var(--c-text-sub);
 }
+.column-card__title a { color: var(--c-main); text-decoration: none; }
 .column-card__title a::after { content: ""; position: absolute; inset: 0; }
 .column-card__title a:hover { text-decoration: underline; }
 .column-empty { margin: 0; padding: 48px 0; text-align: center; color: var(--c-text-sub); }
