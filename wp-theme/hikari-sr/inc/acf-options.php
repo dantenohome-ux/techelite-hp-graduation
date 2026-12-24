@@ -131,3 +131,23 @@ function hk_acf_validate_phone($valid, $value) {
 add_filter('acf/validate_value/key=field_hk_office_zip', 'hk_acf_validate_zip', 10, 2);
 add_filter('acf/validate_value/key=field_hk_office_tel', 'hk_acf_validate_phone', 10, 2);
 add_filter('acf/validate_value/key=field_hk_office_fax', 'hk_acf_validate_phone', 10, 2);
+
+/**
+ * よくあるご質問の入力場所を、固定ページから「サイト共通情報」の E に移したため、
+ * 固定ページに入力済みの質問と回答を、一度だけ、サイト共通情報へ写す。
+ * 写すのは、サイト共通情報の側がまだ空のときだけ（すでに入力済みなら、何もしない）。
+ */
+function hk_acf_migrate_faqs() {
+    if (!function_exists('get_field') || !function_exists('update_field') || !current_user_can('manage_options') || get_option('hk_faqs_migrated')) {
+        return;
+    }
+    $page = get_page_by_path('faq');
+    if ($page && !get_field('faqs', 'option', false)) {
+        $rows = get_field('faqs', $page->ID, false);
+        if (is_array($rows) && $rows) {
+            update_field('faqs', $rows, 'option');
+        }
+    }
+    update_option('hk_faqs_migrated', 1, false);
+}
+add_action('admin_init', 'hk_acf_migrate_faqs');

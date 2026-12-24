@@ -1,7 +1,7 @@
 <?php
 /**
  * よくあるご質問（固定ページ slug: faq）
- * ACF リピーター faqs（質問 faq_q／回答 faq_a）。開閉は <details> で実装（JS不要）。先頭3件は開いた状態。
+ * ACF リピーター faqs（質問 faq_q／回答 faq_a。「サイト共通情報」の E で入力）。開閉は <details> で実装（JS不要）。先頭3件は開いた状態。
  */
 if (!defined('ABSPATH')) {
     exit;
@@ -9,7 +9,8 @@ if (!defined('ABSPATH')) {
 get_header();
 hk_part('breadcrumb');
 
-$faqs = hk_rows('faqs', get_queried_object_id(), hk_defaults()['faqs']);
+// 入力は「サイト共通情報」の E。以前、固定ページ側に入力した内容が残っている場合も、その内容を表示する
+$faqs = hk_rows('faqs', 'option', hk_rows('faqs', get_queried_object_id(), hk_defaults()['faqs']));
 
 // 検索結果用の構造化データ（FAQPage）
 $schema = [
