@@ -28,7 +28,7 @@
             "name": "office_zip",
             "aria-label": "",
             "type": "text",
-            "instructions": "例：231-0015（ハイフンあり）",
+            "instructions": "例：231-0015（半角の数字とハイフン）",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -68,7 +68,7 @@
             "name": "office_tel",
             "aria-label": "",
             "type": "text",
-            "instructions": "例：045-123-4567（電話ボタンの発信先にも使われます）",
+            "instructions": "例：045-123-4567（半角の数字とハイフン。電話ボタンの発信先にも使われます）",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -88,7 +88,7 @@
             "name": "office_fax",
             "aria-label": "",
             "type": "text",
-            "instructions": "例：045-123-4568",
+            "instructions": "例：045-123-4568（半角の数字とハイフン）",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -127,7 +127,7 @@
             "name": "office_hours",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "1行目がお問い合わせ帯などに表示されます。例：平日9:00〜18:00（土日祝休み）／2行目に夜間・土曜の対応を記入",
+            "instructions": "1行目がお問い合わせ帯などに表示されます。2行目に夜間・土曜の対応を記入してください。<br>例：平日9:00〜18:00（土日祝休み）／事前連絡で夜間・土曜も可",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -166,8 +166,8 @@
             "label": "地図",
             "name": "office_map",
             "aria-label": "",
-            "type": "oembed",
-            "instructions": "Google マップの共有URL、または埋め込みコード（iframe）を貼り付けます。",
+            "type": "textarea",
+            "instructions": "Google マップで事務所を表示し、「共有」→「地図を埋め込む」→「HTMLをコピー」で出る、&lt;iframe …&gt; で始まるコードを、そのまま貼り付けます。URL だけでは、表示されません。",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -175,8 +175,11 @@
                 "class": "",
                 "id": ""
             },
-            "width": "",
-            "height": ""
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "rows": 3,
+            "new_lines": ""
         },
         {
             "key": "field_hk_office_area",

@@ -78,3 +78,76 @@ function hk_acf_validate_granted($valid, $value) {
     return $valid;
 }
 add_filter('acf/validate_value/key=field_hk_stat_granted', 'hk_acf_validate_granted', 10, 2);
+
+/**
+ * 地図は、Google マップの「地図を埋め込む」のコード（iframe）であること。
+ */
+function hk_acf_validate_map($valid, $value) {
+    if ($valid !== true || $value === '' || $value === null) {
+        return $valid;
+    }
+    if (hk_map_embed_src((string) $value) === '') {
+        return 'Google マップの「地図を埋め込む」で出る、&lt;iframe …&gt; で始まるコードを、そのまま貼り付けてください。';
+    }
+    return $valid;
+}
+add_filter('acf/validate_value/key=field_hk_office_map', 'hk_acf_validate_map', 10, 2);
+
+/**
+ * 郵便番号・電話・FAX の形式チェック。
+ * 半角の数字と半角のハイフンだけを許し、桁数が合わないものは保存できない。
+ *   郵便番号：231-0015（3桁-4桁）
+ *   電話・FAX：045-123-4567（市外局番・市内局番・番号。数字は、全部で10桁か11桁。0120 や 050 も可）
+ * 返すメッセージは、ACF が HTML として出すため、「<」「>」を含めない。
+ */
+function hk_acf_validate_format($valid, $value, $kind) {
+    if ($valid !== true || $value === '' || $value === null) {
+        return $valid;
+    }
+    $value   = (string) $value;
+    $example = $kind === 'zip' ? '231-0015' : '045-123-4567';
+    if (preg_match('/[^\x21-\x7E]/', $value)) {
+        return '全角の文字や空白が含まれています。半角の数字と半角のハイフンだけで、入力してください。例：' . $example;
+    }
+    if ($kind === 'zip') {
+        $ok = preg_match('/^[0-9]{3}-[0-9]{4}$/', $value) === 1;
+    } else {
+        $digits = strlen(str_replace('-', '', $value));
+        $ok     = preg_match('/^0[0-9]{1,4}-[0-9]{1,4}-[0-9]{3,4}$/', $value) === 1 && ($digits === 10 || $digits === 11);
+    }
+    if (!$ok) {
+        return $kind === 'zip'
+            ? '郵便番号の形式が正しくありません（3桁-4桁）。例：' . $example
+            : '桁数か、ハイフンの位置が正しくありません（数字は10桁か11桁）。例：' . $example;
+    }
+    return $valid;
+}
+function hk_acf_validate_zip($valid, $value) {
+    return hk_acf_validate_format($valid, $value, 'zip');
+}
+function hk_acf_validate_phone($valid, $value) {
+    return hk_acf_validate_format($valid, $value, 'phone');
+}
+add_filter('acf/validate_value/key=field_hk_office_zip', 'hk_acf_validate_zip', 10, 2);
+add_filter('acf/validate_value/key=field_hk_office_tel', 'hk_acf_validate_phone', 10, 2);
+add_filter('acf/validate_value/key=field_hk_office_fax', 'hk_acf_validate_phone', 10, 2);
+
+/**
+ * よくあるご質問の入力場所を、固定ページから「サイト共通情報」の E に移したため、
+ * 固定ページに入力済みの質問と回答を、一度だけ、サイト共通情報へ写す。
+ * 写すのは、サイト共通情報の側がまだ空のときだけ（すでに入力済みなら、何もしない）。
+ */
+function hk_acf_migrate_faqs() {
+    if (!function_exists('get_field') || !function_exists('update_field') || !current_user_can('manage_options') || get_option('hk_faqs_migrated')) {
+        return;
+    }
+    $page = get_page_by_path('faq');
+    if ($page && !get_field('faqs', 'option', false)) {
+        $rows = get_field('faqs', $page->ID, false);
+        if (is_array($rows) && $rows) {
+            update_field('faqs', $rows, 'option');
+        }
+    }
+    update_option('hk_faqs_migrated', 1, false);
+}
+add_action('admin_init', 'hk_acf_migrate_faqs');

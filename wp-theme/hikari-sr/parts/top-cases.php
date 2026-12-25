@@ -20,11 +20,18 @@ $cases = array_slice((array) hk_opt('cases'), 0, 3);
     <ul class="grid-3 cases">
       <?php foreach ($cases as $row) : ?>
         <li class="case">
-          <span class="badge"><?php echo esc_html(($row['case_industry'] ?? '') . ' ／ ' . ($row['case_size'] ?? '')); ?></span>
+          <?php
+          // 従業員規模は人数だけを入力する。以前の「従業員28名」の形で入っている場合は、そのまま表示する
+          $size = trim((string) ($row['case_size'] ?? ''));
+          if ($size !== '' && ctype_digit($size)) {
+              $size = '従業員' . $size . '名';
+          }
+          ?>
+          <span class="badge"><?php echo esc_html(($row['case_industry'] ?? '') . ' ／ ' . $size); ?></span>
           <p class="case__label">ご相談内容</p>
           <p class="case__issue"><?php echo esc_html($row['case_issue'] ?? ''); ?></p>
           <p class="case__label">結果</p>
-          <p class="case__result"><?php echo hk_text($row['case_result'] ?? '', 'narrow'); ?></p>
+          <p class="case__result"><?php echo hk_text($row['case_result'] ?? '', 'sp'); ?></p>
         </li>
       <?php endforeach; ?>
     </ul>
