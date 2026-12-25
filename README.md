@@ -127,7 +127,7 @@ npm run dev
 | `WP_DEBUG` | `true`（`blueprint.json`） | `wp-config.php` で `false`（エラー文を画面に出さない） |
 | ACF PRO | 未導入（既定値で表示） | 導入してライセンスを登録。`acf-json/` が自動で同期される |
 | メール送信 | ログに書き出すだけ | サーバーのメール送信を設定し、フォームから実際に送って確認 |
-| reCAPTCHA v3 | 無効（キー未設定） | `wp-config.php` に `HK_RECAPTCHA_SITE_KEY`・`HK_RECAPTCHA_SECRET_KEY` を定義 |
+| reCAPTCHA v3 | 本番は有効（キー設定済み）。開発環境は無効 | `wp-config.php` に `HK_RECAPTCHA_SITE_KEY`・`HK_RECAPTCHA_SECRET_KEY` を定義（未定義なら、自動的に無効） |
 | 制作側アカウント | `admin` | ログイン名を `admin` 以外にし、`wp-config.php` に `HK_DEVELOPERS`（配列）で指定 |
 | 所長アカウント | `shocho` / `password` | 作り直して強いパスワードにする |
 | アイキャッチ | `blueprint.json` が自動で入れる仮の画像 | 実際の写真に差し替え |
