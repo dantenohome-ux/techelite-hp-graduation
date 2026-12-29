@@ -934,8 +934,7 @@ a.tag:hover { background: #d7e3f3; }
   .news-item__title { flex-basis: calc(100% - 24px); order: 3; font-size: var(--fs-m); }
   .news-item__arrow { order: 4; }
   .post-back .btn { width: 100%; }
-  .column-card { flex-direction: row; }
-  .column-card__thumb { flex: 0 0 110px; aspect-ratio: auto; }
+  /* サムネイルは、PC と同じ横長（350:180）のまま、カードの上に置く。横に並べると、縦長に切り取られて、画像が大きく欠けるため */
   .column-card__body { padding: 16px; }
   .post-body { padding-block: 32px 40px; }
   .related-service { padding: 24px 20px; }
