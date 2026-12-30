@@ -50,8 +50,8 @@
                     "label": "従業員規模",
                     "name": "case_size",
                     "aria-label": "",
-                    "type": "text",
-                    "instructions": "例：従業員28名",
+                    "type": "number",
+                    "instructions": "人数だけを、半角の数字で入力します（例：28）。画面には「従業員28名」と表示されます。",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -59,33 +59,14 @@
                         "class": "",
                         "id": ""
                     },
-                    "placeholder": "",
                     "default_value": "",
-                    "maxlength": "",
-                    "prepend": "",
-                    "append": "",
-                    "parent_repeater": "field_hk_cases"
-                },
-                {
-                    "key": "field_hk_case_type",
-                    "label": "助成金の種類",
-                    "name": "case_type",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "例：正社員化の助成金",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "placeholder": "",
-                    "default_value": "",
-                    "maxlength": "",
-                    "prepend": "",
-                    "append": "",
-                    "parent_repeater": "field_hk_cases"
+                    "prepend": "従業員",
+                    "append": "名",
+                    "parent_repeater": "field_hk_cases",
+                    "min": 1,
+                    "max": 9999,
+                    "step": 1,
+                    "placeholder": ""
                 },
                 {
                     "key": "field_hk_case_issue",
@@ -114,7 +95,7 @@
                     "name": "case_result",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "80字前後。「必ず受給」「確実に」などの表現は入力しないでください。　幅の狭い画面（スマホなど）だけで改行したい位置には、全角の「｜」を入れます。",
+                    "instructions": "100字までです（80字前後がおすすめ）。「必ず受給」「確実に」などの表現は入力しないでください。スマホの画面だけで改行したい位置には、全角の「｜」を入れます（パソコンの画面では、改行されません）。",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -124,7 +105,7 @@
                     },
                     "placeholder": "",
                     "default_value": "",
-                    "maxlength": "",
+                    "maxlength": 100,
                     "rows": 3,
                     "new_lines": "",
                     "parent_repeater": "field_hk_cases"

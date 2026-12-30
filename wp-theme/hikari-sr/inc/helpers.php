@@ -307,6 +307,25 @@ function hk_text($text, $mode = 'narrow') {
 }
 
 /**
+ * 地図の入力欄（Google マップの「地図を埋め込む」のコード）から、地図の URL だけを取り出す。
+ * Google マップの埋め込み用の URL（https://www.google.com/maps/embed…）以外は、使わない（空文字を返す）。
+ * 引用符の前に「\」が付いた形（\"）で保存されていても、読み取れる。
+ */
+function hk_map_embed_src($raw) {
+    if (!is_string($raw) || !preg_match('#\bsrc\s*=\s*\\\\?["\']([^"\'\\\\]+)#i', $raw, $m)) {
+        return '';
+    }
+    $url   = html_entity_decode(trim($m[1]), ENT_QUOTES);
+    $parts = wp_parse_url($url);
+    $host  = strtolower((string) ($parts['host'] ?? ''));
+    $path  = (string) ($parts['path'] ?? '');
+    if (($parts['scheme'] ?? '') !== 'https' || !in_array($host, ['www.google.com', 'maps.google.com'], true) || strpos($path, '/maps/embed') !== 0) {
+        return '';
+    }
+    return $url;
+}
+
+/**
  * 本文中の、他サイトへのリンクを、別のタブで開く。
  * 管理画面で本文を書き換えても効くよう、出力時に付ける（target と rel が、すでにあるリンクは、そのまま）。
  */

@@ -9,6 +9,19 @@ if (!defined('ABSPATH')) {
 define('HK_VERSION', '0.1.0');
 define('HK_TOP_NEWS_COUNT', 3); // TOPに出すお知らせ件数（設計書 §4）
 
+/**
+ * CSS・JS の URL につけるバージョンを、ファイルの更新時刻から作る。
+ * サーバーは CSS・JS を 7日間キャッシュさせる設定のため、バージョンが変わらないと、
+ * 一度見たことのある人には、テーマを入れ替えても古い表示が残る。
+ * ファイルが更新されるたびに URL が変わるようにして、これを防ぐ。
+ * 更新時刻が取れないときは、HK_VERSION にもどる。
+ */
+function hk_asset_ver($relative_path) {
+    $path = get_template_directory() . '/' . ltrim($relative_path, '/');
+    $time = is_readable($path) ? filemtime($path) : false;
+    return $time ? HK_VERSION . '.' . $time : HK_VERSION;
+}
+
 require_once get_template_directory() . '/inc/defaults.php';
 require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/post-types.php';
@@ -54,8 +67,8 @@ function hk_enqueue_assets() {
         [],
         null
     );
-    wp_enqueue_style('hk-style', get_stylesheet_uri(), ['hk-fonts'], HK_VERSION);
-    wp_enqueue_script('hk-main', get_template_directory_uri() . '/assets/js/main.js', [], HK_VERSION, true);
+    wp_enqueue_style('hk-style', get_stylesheet_uri(), ['hk-fonts'], hk_asset_ver('style.css'));
+    wp_enqueue_script('hk-main', get_template_directory_uri() . '/assets/js/main.js', [], hk_asset_ver('assets/js/main.js'), true);
 }
 add_action('wp_enqueue_scripts', 'hk_enqueue_assets');
 

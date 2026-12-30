@@ -1,6 +1,6 @@
 {
     "key": "group_hk_faq",
-    "title": "よくあるご質問",
+    "title": "E：よくあるご質問",
     "fields": [
         {
             "key": "field_hk_faqs",
@@ -72,13 +72,13 @@
     "location": [
         [
             {
-                "param": "hk_page_slug",
+                "param": "options_page",
                 "operator": "==",
-                "value": "faq"
+                "value": "site-info"
             }
         ]
     ],
-    "menu_order": 6,
+    "menu_order": 4,
     "position": "normal",
     "style": "default",
     "label_placement": "top",
