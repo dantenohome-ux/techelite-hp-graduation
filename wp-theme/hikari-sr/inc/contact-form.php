@@ -310,7 +310,7 @@ function hk_contact_enqueue() {
         wp_enqueue_script('hk-recaptcha', 'https://www.google.com/recaptcha/api.js?render=' . rawurlencode(HK_RECAPTCHA_SITE_KEY), [], null, true);
         $deps[] = 'hk-recaptcha';
     }
-    wp_enqueue_script('hk-contact', get_template_directory_uri() . '/assets/js/contact.js', $deps, HK_VERSION, true);
+    wp_enqueue_script('hk-contact', get_template_directory_uri() . '/assets/js/contact.js', $deps, hk_asset_ver('assets/js/contact.js'), true);
     if (hk_recaptcha_enabled()) {
         wp_localize_script('hk-contact', 'hkContact', ['siteKey' => HK_RECAPTCHA_SITE_KEY]);
     }
