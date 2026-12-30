@@ -42,6 +42,7 @@ techelite-hp-graduation/
 ├─ package.json            npm run dev の定義
 ├─ docs/                   要件定義書・サイトマップ・WF・構成設計書・検収条件・運用マニュアル・テスト報告書など
 ├─ design/README.md        デザインの方針（色・書体・余白）
+├─ design/column-thumbnails/  コラムのアイキャッチ画像（6枚。出典は、同じフォルダの README）
 └─ wp-theme/hikari-sr/     テーマ本体
    ├─ style.css            全ページの CSS（1ファイル）
    ├─ functions.php        テーマの設定・CSS/JS の読み込み
@@ -130,7 +131,7 @@ npm run dev
 | reCAPTCHA v3 | 本番は有効（キー設定済み）。開発環境は無効 | `wp-config.php` に `HK_RECAPTCHA_SITE_KEY`・`HK_RECAPTCHA_SECRET_KEY` を定義（未定義なら、自動的に無効） |
 | 制作側アカウント | `admin` | ログイン名を `admin` 以外にし、`wp-config.php` に `HK_DEVELOPERS`（配列）で指定 |
 | 所長アカウント | `shocho` / `password` | 作り直して強いパスワードにする |
-| アイキャッチ | `blueprint.json` が自動で入れる仮の画像 | 実際の写真に差し替え |
+| アイキャッチ | `blueprint.json` が、`design/column-thumbnails/` の写真（Pexels・無料）を、自動で入れる | 事務所さまの写真に差し替え。本番では、メディアにアップロードして、各コラムに設定する |
 | 所長写真・ロゴ・OGP | 仮の画像 | ご提供の素材に差し替え |
 | 地図 | 枠のみ（準備中） | 「事務所案内」の ACF に Google マップの埋め込みを入力 |
 | 不要なもの | 初期プラグイン・テーマ | 使わないプラグイン・テーマを削除 |
