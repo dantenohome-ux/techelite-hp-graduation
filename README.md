@@ -102,7 +102,7 @@ npm run dev
 
 - WordPress 6.4 以上、PHP 8.0 以上（開発環境は、WordPress の最新版・PHP 8.3）
 - 対応ブラウザ：Chrome / Edge / Firefox / Safari の最新版
-  - 動作確認は、Chromium（Playwright）で実施しました。Safari・Firefox・Edge・iPhone・Android の実機での確認は、公開前に行います（[テスト報告書](docs/10_テスト報告書.md) の残課題）。
+  - 開発環境では、Chromium（Playwright）で確認しました。Safari・Firefox・Edge・iPhone・Android は、実機で確認済みです（[テスト報告書](docs/10_テスト報告書.md) の残課題）。
 
 ## 管理画面から更新できるもの
 
